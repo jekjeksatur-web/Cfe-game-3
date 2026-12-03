@@ -1,0 +1,2285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Faith: The Journey — Walking With God Through CFE 101</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0f1c;
+    --bg-2:#101a30;
+    --panel:#151f38;
+    --panel-2:#1b2743;
+    --ink:#f2ecde;
+    --ink-dim:#a6adc4;
+    --ink-faint:#6b7391;
+    --gold:#e3a94d;
+    --gold-dim:#8a6a35;
+    --ember:#cf6b47;
+    --holy:#5fa89a;
+    --line: rgba(242,236,222,0.10);
+    --line-strong: rgba(242,236,222,0.20);
+    --shadow: 0 20px 60px rgba(0,0,0,0.45);
+    --radius: 14px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-padding-top: env(safe-area-inset-top, 0px);}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background:
+      radial-gradient(1100px 700px at 15% -10%, #14213d 0%, transparent 60%),
+      radial-gradient(900px 600px at 100% 0%, #1a2440 0%, transparent 55%),
+      linear-gradient(180deg,var(--bg) 0%, #060a14 100%);
+    color:var(--ink);
+    font-family:'Spectral', serif;
+    min-height:100%;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{font-family:'Fraunces', serif;}
+  .mono{font-family:'Space Mono', monospace; letter-spacing:.06em;}
+  ::selection{background:var(--gold); color:#0a0f1c;}
+  button{font-family:inherit;}
+  a{color:var(--gold);}
+
+  /* ---------- layout shell ---------- */
+  #app{min-height:100vh; min-height:100dvh; display:flex; flex-direction:column;}
+  .topbar{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 22px; border-bottom:1px solid var(--line);
+    background:rgba(10,15,28,0.55); backdrop-filter: blur(6px);
+    position:sticky; top:0; z-index:30;
+  }
+  .topbar-title{
+    font-family:'Fraunces', serif; font-size:15px; letter-spacing:.03em; color:var(--ink-dim);
+    display:flex; align-items:center; gap:10px;
+  }
+  .topbar-actions{display:flex; align-items:center; gap:14px;}
+  .xp-chip{
+    display:flex; align-items:center; gap:8px;
+    font-family:'Space Mono', monospace; font-size:12px; color:var(--gold);
+    border:1px solid var(--gold-dim); padding:5px 10px; border-radius:100px;
+    background:rgba(227,169,77,0.06);
+  }
+  .link-btn{
+    background:none; border:none; color:var(--ink-dim); font-family:'Space Mono',monospace;
+    font-size:11px; letter-spacing:.08em; text-transform:uppercase; cursor:pointer;
+    padding:6px 10px; border-radius:8px; border:1px solid transparent;
+  }
+  .link-btn:hover{color:var(--ink); border-color:var(--line-strong);}
+
+  main{flex:1; display:flex; flex-direction:column; align-items:center; padding:36px 18px 70px;}
+  .stage{width:100%; max-width:720px; margin:0 auto;}
+
+  /* ---------- flame signature element ---------- */
+  .flame{
+    position:relative; width:14px; height:20px; display:inline-block;
+  }
+  .flame::before, .flame::after{
+    content:''; position:absolute; left:50%; bottom:0; transform:translateX(-50%);
+    border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+  }
+  .flame::before{
+    width:14px; height:20px; background:radial-gradient(circle at 50% 70%, #ffdca0 0%, var(--gold) 55%, var(--ember) 100%);
+    animation: flicker 2.4s ease-in-out infinite;
+  }
+  .flame::after{
+    width:6px; height:9px; background:radial-gradient(circle at 50% 80%, #fff6df 0%, #ffd98a 100%);
+    bottom:1px; animation: flicker 1.8s ease-in-out infinite reverse;
+  }
+  @keyframes flicker{
+    0%,100%{transform:translateX(-50%) scaleY(1) scaleX(1) rotate(0deg);}
+    25%{transform:translateX(-50%) scaleY(1.08) scaleX(.94) rotate(-2deg);}
+    50%{transform:translateX(-52%) scaleY(0.94) scaleX(1.05) rotate(2deg);}
+    75%{transform:translateX(-48%) scaleY(1.05) scaleX(.97) rotate(-1deg);}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .flame::before,.flame::after{animation:none;}
+  }
+
+  /* ---------- progress path ---------- */
+  .path-track{
+    display:flex; align-items:center; justify-content:space-between;
+    max-width:720px; margin:0 auto 34px; padding:0 4px; position:relative;
+  }
+  .path-track::before{
+    content:''; position:absolute; left:14px; right:14px; top:14px; height:1px;
+    background:var(--line);
+  }
+  .path-node{
+    position:relative; z-index:2; width:29px; height:29px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--bg-2); border:1px solid var(--line-strong);
+    font-family:'Space Mono',monospace; font-size:11px; color:var(--ink-faint);
+    transition: all .4s ease;
+  }
+  .path-node.done{ border-color:var(--gold-dim); color:var(--gold); background:rgba(227,169,77,0.08);}
+  .path-node.current{ border-color:var(--gold); color:#0a0f1c; background:var(--gold); box-shadow:0 0 18px rgba(227,169,77,0.55);}
+
+  /* ---------- cards / typography ---------- */
+  .eyebrow{
+    font-family:'Space Mono',monospace; font-size:11px; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--gold); margin-bottom:10px; display:block;
+  }
+  .headline{font-size:clamp(28px,5vw,42px); font-weight:500; line-height:1.08; margin:0 0 8px;}
+  .subline{font-family:'Spectral',serif; font-style:italic; color:var(--ink-dim); font-size:17px; margin:0 0 26px;}
+  .body-text{font-size:16.5px; line-height:1.75; color:var(--ink-dim);}
+  .body-text p{margin:0 0 14px;}
+
+  .card{
+    background:linear-gradient(180deg, var(--panel) 0%, var(--panel-2) 100%);
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:32px; box-shadow:var(--shadow);
+  }
+
+  .quote-line{
+    border-left:2px solid var(--gold-dim); padding-left:16px; margin:6px 0;
+    font-style:italic; color:var(--ink); font-size:17px; line-height:1.6;
+  }
+
+  label.question{display:block; font-family:'Fraunces',serif; font-size:20px; font-weight:500; margin-bottom:14px; line-height:1.35;}
+  input[type=text], textarea{
+    width:100%; background:rgba(6,10,20,0.55); border:1px solid var(--line-strong);
+    border-radius:10px; color:var(--ink); padding:14px 16px; font-family:'Spectral',serif;
+    font-size:16px; line-height:1.6; resize:vertical;
+  }
+  input[type=text]:focus, textarea:focus{ outline:2px solid var(--gold); outline-offset:1px; border-color:var(--gold);}
+  textarea{min-height:130px;}
+  .hint{font-family:'Space Mono',monospace; font-size:11px; color:var(--ink-faint); margin-top:8px;}
+
+  .choices{display:flex; flex-wrap:wrap; gap:10px; margin-top:6px;}
+  .choice-btn{
+    background:rgba(6,10,20,0.4); border:1px solid var(--line-strong); color:var(--ink-dim);
+    padding:11px 16px; border-radius:10px; font-family:'Space Mono',monospace; font-size:12.5px;
+    letter-spacing:.05em; cursor:pointer; transition:.2s;
+  }
+  .choice-btn:hover{border-color:var(--gold-dim); color:var(--ink);}
+  .choice-btn.selected{ background:var(--gold); border-color:var(--gold); color:#0a0f1c; font-weight:700;}
+
+  .footer-nav{display:flex; align-items:center; justify-content:space-between; margin-top:26px;}
+  .btn{
+    font-family:'Space Mono',monospace; font-size:12.5px; letter-spacing:.08em; text-transform:uppercase;
+    padding:13px 26px; border-radius:100px; cursor:pointer; border:1px solid var(--line-strong);
+    background:transparent; color:var(--ink-dim); transition:.2s;
+  }
+  .btn:hover{border-color:var(--ink-dim); color:var(--ink);}
+  .btn-primary{
+    background:linear-gradient(180deg,#f0c47c,var(--gold)); color:#1a1204; border:none; font-weight:700;
+    box-shadow:0 10px 26px rgba(227,169,77,0.25);
+  }
+  .btn-primary:disabled{opacity:.35; cursor:not-allowed; box-shadow:none;}
+  .btn-primary:not(:disabled):hover{transform:translateY(-1px); box-shadow:0 14px 30px rgba(227,169,77,0.35);}
+  .btn-ghost{border:none; color:var(--ink-faint);}
+  .btn-ghost:hover{color:var(--ink-dim);}
+
+  .center-col{display:flex; flex-direction:column; align-items:center; text-align:center;}
+
+  /* start screen */
+  .start-wrap{ min-height:100vh; width:100%; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden;}
+  .stars{position:absolute; inset:0; background-image:
+      radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,.5) 0, transparent 60%),
+      radial-gradient(1px 1px at 70% 20%, rgba(255,255,255,.4) 0, transparent 60%),
+      radial-gradient(1px 1px at 40% 70%, rgba(255,255,255,.35) 0, transparent 60%),
+      radial-gradient(1.5px 1.5px at 85% 65%, rgba(255,255,255,.5) 0, transparent 60%),
+      radial-gradient(1px 1px at 55% 45%, rgba(255,255,255,.3) 0, transparent 60%),
+      radial-gradient(1px 1px at 10% 80%, rgba(255,255,255,.35) 0, transparent 60%);
+    opacity:.8;
+  }
+  .start-inner{position:relative; z-index:2; text-align:center; padding:40px 20px; max-width:620px;}
+  .start-flame-big{width:26px; height:38px; margin:0 auto 26px; display:block;}
+  .start-flame-big::before,.start-flame-big::after{content:none;}
+  .prelude{font-family:'Spectral',serif; font-style:italic; color:var(--ink-dim); font-size:18px; min-height:60px; opacity:0; transition:opacity 1.2s ease;}
+  .prelude.show{opacity:1;}
+  .start-title{opacity:0; transition:opacity 1.4s ease 0.2s;}
+  .start-title.show{opacity:1;}
+  .game-title{font-size:clamp(40px,8vw,64px); letter-spacing:.01em; margin:10px 0 4px; font-weight:600;}
+  .game-sub{font-family:'Spectral',serif; font-style:italic; color:var(--gold); font-size:18px; margin-bottom:6px;}
+  .game-tag{color:var(--ink-faint); font-size:14px; margin-bottom:38px;}
+  .start-buttons{display:flex; flex-direction:column; gap:12px; align-items:center;}
+  .start-btn{width:280px; max-width:80vw;}
+
+  /* trophy / achievement */
+  .trophy{font-size:52px; text-align:center; margin-bottom:6px; filter:drop-shadow(0 0 20px rgba(227,169,77,.5));}
+  .xp-gain{font-family:'Space Mono',monospace; color:var(--gold); text-align:center; font-size:14px; margin-top:14px;}
+
+  /* generic visual chip row */
+  .symbol-row{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin:22px 0;}
+  .symbol-chip{
+    border:1px solid var(--line-strong); border-radius:100px; padding:9px 16px;
+    font-family:'Space Mono',monospace; font-size:12px; color:var(--ink-dim);
+    background:rgba(255,255,255,0.02);
+  }
+
+  /* vertical journey road */
+  .road{ position:relative; margin:26px 0; padding-left:26px;}
+  .road::before{content:''; position:absolute; left:6px; top:6px; bottom:6px; width:1px; background:linear-gradient(var(--gold-dim), transparent);}
+  .road-step{position:relative; padding-bottom:22px;}
+  .road-step::before{content:''; position:absolute; left:-26px; top:3px; width:9px; height:9px; border-radius:50%; background:var(--gold); box-shadow:0 0 10px rgba(227,169,77,.6);}
+  .road-step .label{font-family:'Space Mono',monospace; font-size:10.5px; letter-spacing:.1em; color:var(--gold); text-transform:uppercase; margin-bottom:3px;}
+  .road-step .txt{color:var(--ink-dim); font-size:15px; line-height:1.6;}
+
+  /* clickable room / footprint / node grid */
+  .node-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; margin:22px 0;}
+  .node-card{
+    border:1px solid var(--line-strong); border-radius:12px; padding:16px; cursor:pointer;
+    background:rgba(255,255,255,0.02); transition:.25s; text-align:center;
+  }
+  .node-card:hover{border-color:var(--gold-dim); background:rgba(227,169,77,0.05);}
+  .node-card .n-title{font-family:'Fraunces',serif; font-size:15px; margin-bottom:6px; color:var(--ink);}
+  .node-card .n-body{font-size:13px; color:var(--ink-faint); line-height:1.5; display:none;}
+  .node-card.open .n-body{display:block;}
+  .node-card.open{border-color:var(--gold);}
+
+  /* boss */
+  .boss-card{border:1px solid var(--ember); background:linear-gradient(180deg, rgba(207,107,71,.08), rgba(207,107,71,.02)); border-radius:var(--radius); padding:30px; text-align:center;}
+  .boss-name{font-family:'Fraunces',serif; font-size:26px; color:var(--ember); letter-spacing:.02em; margin-bottom:14px;}
+  .power-badges{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:20px;}
+  .power-badge{border:1px solid var(--gold-dim); color:var(--gold); border-radius:100px; padding:8px 16px; font-family:'Space Mono',monospace; font-size:12px;}
+
+  /* journal view */
+  .journal-section{margin-bottom:38px; padding-bottom:30px; border-bottom:1px solid var(--line);}
+  .journal-section:last-child{border-bottom:none;}
+  .journal-heading{font-family:'Space Mono',monospace; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); margin-bottom:6px;}
+  .journal-title{font-size:26px; margin:0 0 18px;}
+  .qa{margin-bottom:16px;}
+  .qa .q{font-size:13.5px; color:var(--ink-faint); margin-bottom:4px;}
+  .qa .a{font-size:16px; color:var(--ink); line-height:1.7; white-space:pre-wrap;}
+  .empty-a{color:var(--ink-faint); font-style:italic;}
+  @media print{
+    .topbar,.footer-nav,.path-track{display:none !important;}
+    body{background:#fff; color:#111;}
+    .card,.journal-section{border-color:#ddd;}
+  }
+
+  @media (max-width:560px){
+    .card{padding:22px;}
+    .path-track{display:none;}
+  }
+
+  /* ===================== EXPLORE MODE (2D world) ===================== */
+  #explore-root{position:fixed; inset:0; z-index:40; display:none; background:#000;}
+  #explore-root.active{display:block;}
+  #game-canvas{position:absolute; inset:0; width:100%; height:100%; touch-action:none;}
+
+  .ex-hud-top{position:absolute; top:0; left:0; right:0; z-index:5; display:flex; align-items:center;
+    justify-content:space-between; padding:calc(10px + env(safe-area-inset-top, 0px)) 14px 10px; pointer-events:none;
+    background:linear-gradient(180deg, rgba(6,10,20,.75), transparent);}
+  .ex-level-name{font-family:'Fraunces',serif; font-size:14px; color:var(--ink); letter-spacing:.02em;
+    display:flex; align-items:center; gap:8px; pointer-events:auto;}
+  .ex-hud-right{display:flex; align-items:center; gap:8px; pointer-events:auto;}
+  .ex-chip{font-family:'Space Mono',monospace; font-size:11px; color:var(--gold); border:1px solid var(--gold-dim);
+    padding:5px 10px; border-radius:100px; background:rgba(227,169,77,0.1); cursor:pointer;}
+
+  #minimap{position:absolute; top:44px; right:10px; width:110px; height:70px; z-index:5;
+    border:1px solid var(--line-strong); border-radius:8px; background:rgba(10,15,28,0.7); pointer-events:none;}
+
+  .ex-prompt{position:absolute; left:50%; bottom:26%; transform:translateX(-50%); z-index:6;
+    font-family:'Space Mono',monospace; font-size:12px; letter-spacing:.05em; color:#0a0f1c;
+    background:var(--gold); padding:7px 14px; border-radius:100px; display:none; white-space:nowrap;
+    box-shadow:0 6px 18px rgba(0,0,0,.4);}
+  .ex-prompt.show{display:block; animation:bob 1s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(-4px);}}
+
+  .ex-joystick{position:absolute; left:20px; bottom:26px; width:96px; height:96px; z-index:8;
+    border-radius:50%; background:rgba(255,255,255,0.06); border:1px solid var(--line-strong); touch-action:none;}
+  .ex-joystick-knob{position:absolute; width:42px; height:42px; border-radius:50%; left:27px; top:27px;
+    background:rgba(227,169,77,0.5); border:1px solid var(--gold);}
+  .ex-interact-btn{position:absolute; right:22px; bottom:30px; z-index:8; width:64px; height:64px; border-radius:50%;
+    background:var(--gold); color:#0a0f1c; font-family:'Space Mono',monospace; font-weight:700; font-size:13px;
+    border:none; box-shadow:0 8px 20px rgba(227,169,77,.4); display:none;}
+  .ex-interact-btn.show{display:block;}
+
+  .ex-checkpoint-banner{position:absolute; inset:0; z-index:15; display:none; align-items:center; justify-content:center;
+    background:rgba(6,10,20,0.72); text-align:center; padding:20px;}
+  .ex-checkpoint-banner.show{display:flex;}
+  .ex-checkpoint-inner{max-width:360px;}
+  .ex-cp-rule{font-family:'Space Mono',monospace; letter-spacing:.3em; color:var(--gold); font-size:11px; margin-bottom:10px;}
+  .ex-cp-title{font-family:'Fraunces',serif; font-size:22px; color:var(--ink); margin-bottom:6px;}
+  .ex-cp-sub{color:var(--ink-dim); font-size:14px; margin-bottom:20px;}
+
+  .ex-quest-panel{position:absolute; top:70px; left:10px; z-index:6; width:200px; max-width:60vw;
+    background:rgba(10,15,28,0.85); border:1px solid var(--line-strong); border-radius:10px; padding:12px 14px;
+    font-family:'Space Mono',monospace; font-size:11.5px; color:var(--ink-dim); display:none;}
+  .ex-quest-panel.show{display:block;}
+  .ex-quest-panel .qtitle{color:var(--gold); letter-spacing:.1em; margin-bottom:8px; font-size:10.5px;}
+  .ex-quest-item{margin-bottom:5px; line-height:1.4;}
+  .ex-quest-item.done{color:var(--ink-faint); text-decoration:line-through;}
+
+  .ex-boss-hud{position:absolute; top:44px; left:50%; transform:translateX(-50%); z-index:6; width:min(88vw,420px);
+    text-align:center; display:none;}
+  .ex-boss-hud.show{display:block;}
+  .ex-boss-hud .bname{font-family:'Fraunces',serif; color:var(--ember); font-size:18px; letter-spacing:.04em; margin-bottom:6px;}
+  .ex-boss-bar{height:10px; border-radius:100px; background:rgba(255,255,255,0.08); overflow:hidden; border:1px solid var(--line-strong);}
+  .ex-boss-bar-fill{height:100%; background:linear-gradient(90deg,var(--ember),#e88a63); transition:width .5s ease;}
+
+  .ex-cinematic{position:absolute; inset:0; z-index:20; display:none; align-items:center; justify-content:center;
+    background:#000; text-align:center;}
+  .ex-cinematic.show{display:flex;}
+  .ex-cine-text{font-family:'Fraunces',serif; color:var(--ink); opacity:0; transition:opacity .6s ease;}
+  .ex-cine-text.show{opacity:1;}
+  .ex-cine-big{font-size:clamp(24px,6vw,40px); color:var(--gold); letter-spacing:.03em;}
+  .ex-cine-small{font-family:'Space Mono',monospace; font-size:13px; color:var(--ink-dim); margin-top:10px; letter-spacing:.08em;}
+
+  .ex-toast{position:absolute; top:80px; left:50%; transform:translateX(-50%); z-index:9;
+    font-family:'Space Mono',monospace; font-size:11.5px; color:var(--gold); background:rgba(10,15,28,0.85);
+    border:1px solid var(--gold-dim); padding:6px 14px; border-radius:100px; opacity:0; transition:opacity .3s ease; pointer-events:none;}
+  .ex-toast.show{opacity:1;}
+
+  /* dialogue sheet: reuses #app but pinned as a bottom sheet while explore-mode is active */
+  body.explore-mode #app{position:fixed; left:0; right:0; bottom:0; top:auto; z-index:50;
+    min-height:0; max-height:80vh; max-height:80dvh; overflow-y:auto; -webkit-overflow-scrolling:touch; background:linear-gradient(180deg, transparent 0%, var(--bg) 14%);
+    pointer-events:none;}
+  body.explore-mode #app:empty{display:none;}
+  body.explore-mode #app > *{pointer-events:auto;}
+  body.explore-mode main{padding:14px 16px calc(26px + env(safe-area-inset-bottom,0px)); flex:none;}
+  body.explore-mode .topbar{position:static; background:transparent; backdrop-filter:none; border-bottom:none; padding:6px 4px;}
+  body.explore-mode .path-track{display:none;}
+  body.explore-mode .card{box-shadow:0 -20px 50px rgba(0,0,0,.5);}
+
+  @media (max-width:560px){
+    .ex-quest-panel{width:170px;}
+    #minimap{width:88px; height:56px;}
+  }
+
+  /* ===== Explore upgrade: pixel RPG controls + character select ===== */
+  #game-canvas{image-rendering:pixelated;}
+  .ex-interact-btn{display:block; right:118px; bottom:40px; width:58px; height:58px; opacity:.55; background:var(--gold);}
+  .ex-interact-btn.pulse{opacity:1; animation:pulseBtn 1s ease-in-out infinite;}
+  @keyframes pulseBtn{50%{box-shadow:0 0 0 8px rgba(227,169,77,.25);}}
+  .ex-attack-btn{position:absolute; right:20px; bottom:26px; z-index:8; width:84px; height:84px; border-radius:50%; border:2px solid #ffd27a;
+    background:radial-gradient(circle,#cf6b47,#8a2f2f); color:#fff; font-size:28px; line-height:1; touch-action:none; box-shadow:0 8px 20px rgba(0,0,0,.45);}
+  .ex-attack-btn small{display:block; font-family:'Space Mono',monospace; font-size:9px; letter-spacing:.08em; margin-top:2px;}
+  .ex-attack-btn.cd{filter:grayscale(.8) brightness(.7);}
+  .ex-run-btn{position:absolute; right:30px; bottom:122px; z-index:8; width:54px; height:54px; border-radius:50%; border:1px solid var(--gold-dim);
+    background:rgba(10,15,28,.7); color:var(--gold); font-family:'Space Mono',monospace; font-size:10px; touch-action:none;}
+  .ex-run-btn.on{background:var(--gold); color:#0a0f1c;}
+  .ex-help{position:absolute; top:76px; right:10px; z-index:7; width:210px; display:none; padding:10px 12px; border-radius:10px;
+    background:rgba(10,15,28,.9); border:1px solid var(--line-strong); font-family:'Space Mono',monospace; font-size:10.5px; color:var(--ink-dim); line-height:1.7;}
+  .ex-help.show{display:block;}
+  .ex-cinematic.clear{background:rgba(0,0,0,.4); pointer-events:auto;}
+  .ex-charselect{position:absolute; inset:0; z-index:30; display:none; flex-direction:column; align-items:center; justify-content:center; gap:14px;
+    padding:calc(16px + env(safe-area-inset-top,0px)) 16px 16px; background:linear-gradient(180deg,#0a0f1c,#1a1530); overflow-y:auto;}
+  .ex-charselect.show{display:flex;}
+  .ex-charselect h2{font-family:'Fraunces',serif; font-size:clamp(18px,5vw,26px); color:var(--gold); margin:0; text-align:center; letter-spacing:.03em;}
+  .cs-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:12px; width:min(92vw,420px);}
+  .cs-card{position:relative; border:2px solid var(--line-strong); border-radius:12px; background:rgba(255,255,255,.04); padding:10px 6px 8px; color:var(--ink); cursor:pointer; text-align:center;}
+  .cs-card canvas{width:96px; height:112px; image-rendering:pixelated; display:block; margin:0 auto;}
+  .cs-card .cs-n{font-family:'Space Mono',monospace; font-size:10.5px; margin-top:4px;}
+  .cs-card .cs-sel{display:none; font-family:'Space Mono',monospace; font-size:10px; color:#0a0f1c; background:var(--gold); border-radius:100px; margin:6px auto 0; width:max-content; padding:2px 10px;}
+  .cs-card.on{border-color:var(--gold); background:rgba(227,169,77,.1);} .cs-card.on .cs-sel{display:block;}
+  .cs-info{text-align:center; min-height:70px; color:var(--ink-dim); font-size:14px; display:flex; flex-direction:column; gap:3px;}
+  .cs-info b{font-family:'Fraunces',serif; color:var(--ink); font-size:17px;} .cs-info span{font-family:'Space Mono',monospace; font-size:11px; color:var(--gold);}
+
+  /* ===== Bible conversations / inventory / HUD ===== */
+  .ex-hud-right{flex-wrap:wrap; justify-content:flex-end;}
+  .ex-ov{position:absolute; inset:0; z-index:25; display:none; align-items:center; justify-content:center; padding:14px; background:rgba(6,10,20,.78); overflow-y:auto;}
+  .ex-ov.show{display:flex; animation:ovIn .25s ease;}
+  @keyframes ovIn{from{opacity:0; transform:scale(.96);}to{opacity:1; transform:none;}}
+  .ex-card{width:min(94vw,440px); max-height:88vh; overflow-y:auto; background:linear-gradient(180deg,var(--panel-2),var(--panel)); border:1px solid var(--gold-dim); border-radius:16px; padding:18px; box-shadow:var(--shadow); color:var(--ink);}
+  .ex-who{display:flex; gap:12px; align-items:center; margin-bottom:12px;}
+  .ex-who canvas{width:72px; height:96px; image-rendering:pixelated; background:rgba(255,255,255,.05); border-radius:10px;}
+  .ex-role,.ex-sec{font-family:'Space Mono',monospace; font-size:10.5px; letter-spacing:.14em; color:var(--gold);}
+  .ex-sec{margin:14px 0 6px;} .ex-name{font-family:'Fraunces',serif; font-size:21px;} .ex-sub{color:var(--ink-dim); font-size:13px;}
+  .ex-card p{margin:0; font-size:15px; line-height:1.5;}
+  .ex-line{font-size:16px; line-height:1.55; margin:6px 0 16px;} .ex-line.you{color:var(--holy);}
+  .ex-line b{font-family:'Space Mono',monospace; font-size:11px; color:var(--gold);}
+  .ex-head{display:flex; justify-content:space-between; align-items:center;}
+  .ex-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:10px;}
+  .ex-item{display:flex; flex-direction:column; align-items:center; gap:4px; padding:12px 8px; border-radius:12px; border:1px solid var(--line-strong); background:rgba(255,255,255,.04); color:var(--ink); font-size:13px; text-align:center; cursor:pointer; font-family:inherit;}
+  .ex-item .ic{font-size:26px;} .ex-item em{font-style:normal; font-family:'Space Mono',monospace; font-size:10px; color:var(--gold);}
+  .ex-item.sel{border-color:var(--gold);} .ex-item.eq{background:rgba(227,169,77,.14);} .ex-item.arr{cursor:default;}
+  .ex-detail{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:10px; font-size:13px; color:var(--ink-dim);}
+  .ex-empty{grid-column:1/-1; color:var(--ink-faint); font-size:13px;}
+  @media (max-width:560px){ .ex-hud-right{max-width:62vw; gap:5px;} .ex-chip{font-size:9.5px; padding:4px 7px;} #minimap{top:78px;} .ex-help{top:140px;} .ex-level-name{font-size:12px; max-width:34vw;} }
+  .ex-assist{position:absolute; left:14px; bottom:calc(170px + env(safe-area-inset-bottom,0px)); z-index:8; display:none; min-height:44px; padding:10px 16px; font-size:13px; white-space:nowrap;}
+  .ex-assist.show{display:block;}
+  .btn{min-height:44px;}
+  @media (max-width:560px){
+    .ex-boss-hud{top:72px; left:12px; transform:none; width:calc(100vw - 130px);}
+    .ex-boss-hud .bname{font-size:14px;}
+    .ex-toast{top:132px; max-width:90vw;}
+  }
+  .ex-boss-hud .bname{text-shadow:0 1px 3px #000,0 0 10px #000; color:#ff9c7a;}
+</style>
+</head>
+<body>
+<div id="explore-root">
+  <canvas id="game-canvas"></canvas>
+  <canvas id="minimap"></canvas>
+  <div class="ex-hud-top">
+    <div class="ex-level-name"><span class="flame" aria-hidden="true"></span><span id="ex-level-label">Level</span></div>
+    <div class="ex-hud-right">
+      <span class="ex-chip" id="ex-xp-chip">✦ 0 XP</span>
+      <button class="ex-chip" id="ex-quest-toggle" type="button">Quests</button>
+      <button class="ex-chip" id="ex-char-btn" type="button">Hero</button>
+      <button class="ex-chip" id="ex-help-btn" type="button">?</button>
+      <button class="ex-chip" id="ex-journal-btn" type="button">Journal</button>
+      <button class="ex-chip" id="ex-inv-btn" type="button">🎒 Inventory</button>
+      <button class="ex-chip" id="ex-snd-btn" type="button">🔊 Sound On</button>
+    </div>
+  </div>
+  <div class="ex-quest-panel" id="ex-quest-panel"></div>
+  <div class="ex-boss-hud" id="ex-boss-hud">
+    <div class="bname" id="ex-boss-name">BOSS</div>
+    <div class="ex-boss-bar"><div class="ex-boss-bar-fill" id="ex-boss-bar-fill" style="width:100%;"></div></div>
+  </div>
+  <div class="ex-prompt" id="ex-prompt">[E] Talk</div>
+  <div class="ex-toast" id="ex-toast"></div>
+  <div class="ex-checkpoint-banner" id="ex-checkpoint-banner">
+    <div class="ex-checkpoint-inner">
+      <div class="ex-cp-rule" id="ex-cp-rule">━━━━━━━━━━━━ CHECKPOINT ━━━━━━━━━━━━</div>
+      <div class="ex-cp-title" id="ex-cp-title">Journey Marker</div>
+      <div class="ex-cp-sub" id="ex-cp-sub">You have reached an important point in the story.</div>
+      <button class="btn btn-primary" id="ex-cp-continue" type="button">Continue</button>
+    </div>
+  </div>
+  <div class="ex-cinematic" id="ex-cinematic">
+    <div>
+      <div class="ex-cine-text ex-cine-big" id="ex-cine-line1"></div>
+      <div class="ex-cine-text ex-cine-small" id="ex-cine-line2"></div>
+    </div>
+  </div>
+  <div class="ex-ov" id="ex-ov"></div>
+  <div class="ex-joystick" id="ex-joystick"><div class="ex-joystick-knob" id="ex-joystick-knob"></div></div>
+  <button class="ex-run-btn" id="ex-run-btn" type="button">RUN</button>
+  <button class="ex-interact-btn" id="ex-interact-btn" type="button">E</button>
+  <button class="ex-attack-btn" id="ex-attack-btn" type="button">&#9876;<small>ATTACK</small></button>
+  <button class="btn btn-primary ex-assist" id="ex-assist" type="button"></button>
+  <div class="ex-help" id="ex-help">WASD / Arrows: move<br>SPACE: attack<br>E: interact / talk<br>SHIFT: run<br>Touch: joystick + buttons</div>
+  <div class="ex-charselect" id="ex-charselect">
+    <h2>CHOOSE YOUR JOURNEY CHARACTER</h2>
+    <div class="cs-grid" id="cs-grid"></div>
+    <div class="cs-info" id="cs-info"></div>
+    <button class="btn btn-primary" id="cs-confirm" type="button">CONFIRM CHARACTER</button>
+  </div>
+</div>
+<div id="app"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ===================== STATE ===================== */
+  const STATE = { idx:0, xp:0, data:{} };
+  const STORAGE_KEY = "faithJourney:v1";
+  let LAST_BOSS_CFG = null;
+
+  const LEVEL_META = [
+    {key:'gate', label:'—'},
+    {key:'l0', label:'0'},
+    {key:'l1', label:'I'},
+    {key:'l2', label:'II'},
+    {key:'l3', label:'III'},
+    {key:'l4', label:'IV'},
+    {key:'fb', label:'✦'},
+    {key:'syn', label:'✎'},
+    {key:'con', label:'❖'},
+    {key:'final', label:'🏆'},
+  ];
+
+  /* ===================== STEP HELPERS ===================== */
+  const STEPS = [];
+  function push(step){ STEPS.push(step); return step; }
+
+  function title(id, level, opts){
+    push({id, level, kind:'title', ...opts});
+  }
+  function textQ(id, level, key, question, placeholder){
+    push({id, level, kind:'text', key, question, placeholder});
+  }
+  function areaQ(id, level, key, question, placeholder){
+    push({id, level, kind:'textarea', key, question, placeholder});
+  }
+  function choiceQ(id, level, key, question, options){
+    push({id, level, kind:'choice', key, question, options});
+  }
+  function custom(id, level, renderFn, opts){
+    push({id, level, kind:'custom', renderFn, ...(opts||{})});
+  }
+  function achievement(id, level, name, desc, xp){
+    push({id, level, kind:'achievement', name, desc, xp});
+  }
+
+  /* ===================== GATE (start / how to play / about) ===================== */
+
+  custom('start', 'gate', renderStart, {chromeless:true});
+  custom('howtoplay', 'gate', renderHowToPlay, {chromeless:true});
+  custom('about', 'gate', renderAbout, {chromeless:true});
+
+  /* ===================== PLAYER CREATION ===================== */
+
+  title('pc-intro', 'gate', {
+    eyebrow:'Before We Begin',
+    heading:'Before We Begin...',
+    body:[`A few things before the path opens.`, `These will shape the journal you carry with you through every level.`],
+    continueLabel:'Continue'
+  });
+  textQ('pc-name', 'gate', 'playerName', 'What is your name?', 'Type your name...');
+  textQ('pc-program', 'gate', 'playerProgram', 'What is your program?', 'Type your program...');
+  textQ('pc-yearsection', 'gate', 'playerYearSection', 'What year and section are you in?', 'Type your year and section...');
+  areaQ('pc-faithbefore', 'gate', 'faithBefore', 'Before CFE 101, what did you think faith meant?');
+  areaQ('pc-faithexpectation', 'gate', 'faithExpectation', 'What are you hoping to discover during this journey?');
+  custom('pc-profile', 'gate', renderPlayerProfile);
+
+  /* ===================== LEVEL 0 ===================== */
+
+  title('l0-intro', 'l0', {
+    eyebrow:'Level 0 · The First Step',
+    heading:'"The First Step"',
+    body:[`Every journey has a beginning.`],
+    continueLabel:'Continue'
+  });
+  custom('l0-mystory', 'l0', renderMyStory);
+  areaQ('l0-journeyexpectation', 'l0', 'journeyExpectation',
+    'After beginning CFE 101, what do you want this journey to change or deepen in you?');
+
+  /* ===================== LEVEL 1 ===================== */
+
+  title('l1-title', 'l1', {
+    eyebrow:'Level 1 · God\u2019s Journey With His People',
+    heading:'"God\u2019s Journey With His People"',
+    subheading:'From generation to generation, God walks with His people.',
+    body:[`Your mission: trace the journey.`, `Discover how God\u2019s relationship with humanity is revealed throughout the story of salvation.`],
+    path:['Creation','Old Testament','Covenant','The Prophets','New Testament','The Church','Today'],
+    continueLabel:'Begin the Trace'
+  });
+  custom('l1-quests', 'l1', () => renderQuestMap([
+    {name:'The Beginning', q:'How do I understand God\u2019s relationship with humanity?'},
+    {name:'The Journey', q:'How did people in the Bible experience God\u2019s presence?'},
+    {name:'The Covenant', q:'What does God\u2019s faithfulness teach me?'},
+    {name:'The Journey Continues', q:'Where do I recognize God\u2019s presence in people and communities today?'},
+  ]));
+  areaQ('l1-lesson', 'l1', 'module1Lesson', 'What was the most important lesson you learned from Module 1?');
+  areaQ('l1-biblical', 'l1', 'module1BiblicalConnection', 'What Bible story, person, or idea from this module affected you the most?');
+  areaQ('l1-godrel', 'l1', 'module1GodRelationship', 'How did this module help you understand God\u2019s relationship with His people?');
+  areaQ('l1-personal', 'l1', 'module1PersonalExperience', 'Where have you personally experienced God\u2019s presence?');
+  areaQ('l1-challenge', 'l1', 'module1Challenge', 'What challenged your understanding or faith?');
+  areaQ('l1-realization', 'l1', 'module1Realization', 'What realization did you gain?');
+  custom('l1-boss', 'l1', () => renderBoss({
+    name:'FORGETTING',
+    desc:'This boss represents forgetting God\u2019s presence during difficult moments.',
+    message:'Sometimes we focus so much on the present moment that we forget how faithful God has been throughout the journey.',
+    powerups:[{icon:'🕯️', name:'Faithfulness', desc:'Remembering God\u2019s faithfulness gives me courage to continue.'}]
+  }));
+  title('l1-creative-title', 'l1', {
+    eyebrow:'Creative Output I',
+    heading:'"The Road Through Time"',
+    body:[`Walk the road that represents humanity\u2019s journey with God.`],
+    continueLabel:'Walk the Road'
+  });
+  custom('l1-creative-road', 'l1', () => renderRoad([
+    {label:'What I Learned', text: () => STATE.data.module1Lesson},
+    {label:'What I Realized', text: () => STATE.data.module1Realization},
+    {label:'Where I See God', text: () => STATE.data.module1PersonalExperience},
+  ]));
+  choiceQ('l1-creative-form', 'l1', 'module1CreativeForm', 'What creative form would you like to use?',
+    ['Art','Video','Music','Poem','Photography','Animation','Other']);
+  areaQ('l1-creative-desc', 'l1', 'module1Creative', 'Describe your creative output.');
+  areaQ('l1-creative-meaning', 'l1', 'module1CreativeMeaning', 'What does your creative output represent?');
+  achievement('l1-achievement', 'l1', 'Remember the Journey',
+    'I learned to recognize God\u2019s faithfulness throughout the journey of His people.', 400);
+
+  /* ===================== LEVEL 2 ===================== */
+
+  title('l2-title', 'l2', {
+    eyebrow:'Level 2 · God the Father',
+    heading:'"God the Father"',
+    subheading:'To know God is to discover the love of a Father.',
+    body:[`Your mission: discover the Father\u2019s presence.`],
+    symbols:['Light','Open Door','Path','Hands','Home','Sunrise'],
+    quest:'How do I understand God as Father?',
+    continueLabel:'Enter the House'
+  });
+  areaQ('l2-lesson', 'l2', 'module2Lesson', 'What did you learn about God the Father?');
+  choiceQ('l2-quality', 'l2', 'module2FatherQuality', 'What quality of God the Father stood out to you most?',
+    ['Love','Faithfulness','Mercy','Guidance','Protection','Forgiveness','Other']);
+  areaQ('l2-connection', 'l2', 'module2PersonalConnection', 'How does this quality of God relate to your own life?');
+  areaQ('l2-experience', 'l2', 'module2GodExperience', 'Have you experienced God\u2019s care or guidance in a difficult situation?');
+  areaQ('l2-realization', 'l2', 'module2Realization', 'How did this module change your understanding of God?');
+  custom('l2-boss', 'l2', () => renderBoss({
+    name:'DOUBT',
+    desc:'The boss represents moments when I question whether God is present.',
+    message:'If I cannot see God, does that mean He is not there?',
+    powerups:[{icon:'🤲', name:'Trust', desc:'Faith teaches me that God\u2019s presence is not dependent on whether I can immediately see or understand Him.'}]
+  }));
+  title('l2-creative-title', 'l2', {
+    eyebrow:'Creative Output II',
+    heading:'"The Father\u2019s House"',
+    body:[`Step inside. Each room holds a different room of God\u2019s relationship with you.`],
+    continueLabel:'Open the Door'
+  });
+  custom('l2-creative-house', 'l2', () => renderNodeGrid([
+    {title:'Love', body:'A Father who loves without condition.'},
+    {title:'Forgiveness', body:'A Father who welcomes us home.'},
+    {title:'Guidance', body:'A Father who walks ahead, lighting the way.'},
+    {title:'Mercy', body:'A Father whose patience outlasts our failures.'},
+    {title:'Prayer', body:'The room where the conversation never ends.'},
+  ], 'Tap a room to enter it.'));
+  choiceQ('l2-creative-form', 'l2', 'module2CreativeForm', 'What creative form will represent God the Father for you?',
+    ['Art','Video','Music','Poem','Photography','Animation','Other']);
+  areaQ('l2-creative-desc', 'l2', 'module2Creative', 'Describe your creative output.');
+  areaQ('l2-creative-meaning', 'l2', 'module2CreativeMeaning', 'What does it mean to you?');
+  achievement('l2-achievement', 'l2', 'The Father\u2019s Love',
+    'I learned to recognize God not only as Creator, but as a loving Father who invites me into relationship with Him.', 500);
+
+  /* ===================== LEVEL 3 ===================== */
+
+  title('l3-title', 'l3', {
+    eyebrow:'Level 3 · God the Son',
+    heading:'"God the Son"',
+    subheading:'To encounter Christ is to encounter love made visible.',
+    body:[`Your mission: follow the Son.`],
+    continueLabel:'Follow the Path'
+  });
+  custom('l3-quests', 'l3', () => renderQuestMap([
+    {name:'Look at His Life', q:'What does the life of Jesus teach me?'},
+    {name:'Follow His Example', q:'How can I imitate Christ\u2019s values?'},
+    {name:'Love Others', q:'How can I express Christ\u2019s love?'},
+    {name:'Witness', q:'How can I share my encounter with Christ respectfully?'},
+  ]));
+  areaQ('l3-lesson', 'l3', 'module3Lesson', 'What did you learn about God the Son?');
+  areaQ('l3-teaching', 'l3', 'module3JesusTeaching', 'What teaching or example of Jesus impacted you most?');
+  areaQ('l3-meaning', 'l3', 'module3PersonalMeaning', 'What does Jesus mean to you personally?');
+  areaQ('l3-experience', 'l3', 'module3ChristExperience', 'How have you experienced Christ in your life?');
+  areaQ('l3-witness', 'l3', 'module3Witness', 'How can you witness your faith through your actions?');
+  areaQ('l3-respect', 'l3', 'module3Respect', 'How can you respect people who have different faith traditions while remaining faithful to your own beliefs?');
+  areaQ('l3-realization', 'l3', 'module3Realization', 'What did you realize after studying God the Son?');
+  custom('l3-boss', 'l3', () => renderBoss({
+    name:'FEAR OF WITNESSING',
+    desc:'Fear of judgment, fear of rejection, fear of being misunderstood, fear of expressing faith.',
+    message:'Will you keep your faith hidden because you are afraid?',
+    powerups:[
+      {icon:'🔥', name:'Courage'}, {icon:'❤️', name:'Love'},
+      {icon:'🤝', name:'Respect'}, {icon:'🕊️', name:'Compassion'}
+    ]
+  }));
+  title('l3-creative-title', 'l3', {
+    eyebrow:'Creative Output III',
+    heading:'"Following His Footsteps"',
+    body:[`Follow the footprints. Each one carries a value.`],
+    continueLabel:'Follow the Footprints'
+  });
+  custom('l3-creative-footsteps', 'l3', () => renderNodeGrid([
+    {title:'Love', body:'The first and greatest footprint.'},
+    {title:'Forgiveness', body:'A step that lets go.'},
+    {title:'Compassion', body:'A step toward another\u2019s pain.'},
+    {title:'Service', body:'A step that kneels to wash feet.'},
+    {title:'Humility', body:'A step that seeks no throne.'},
+    {title:'Courage', body:'A step taken in the open.'},
+  ], 'Tap a footprint to see what it carries.'));
+  choiceQ('l3-creative-form', 'l3', 'module3CreativeForm', 'What creative form best represents your encounter with Jesus?',
+    ['Short Film','Art','Music','Poem','Animation','Photography','Other']);
+  areaQ('l3-creative-desc', 'l3', 'module3Creative', 'Describe your creative output.');
+  areaQ('l3-creative-meaning', 'l3', 'module3CreativeMeaning', 'What does your creative output say about your relationship with Christ?');
+  achievement('l3-achievement', 'l3', 'Follow His Footsteps',
+    'I learned that following Christ means allowing His values to shape the way I live.', 600);
+
+  /* ===================== LEVEL 4 ===================== */
+
+  title('l4-title', 'l4', {
+    eyebrow:'Level 4 · God the Holy Spirit',
+    heading:'"God the Holy Spirit"',
+    subheading:'The journey continues with the One who guides, strengthens, and transforms.',
+    body:[`Your mission: learn to listen.`],
+    continueLabel:'Listen for the Wind'
+  });
+  custom('l4-quests', 'l4', () => renderQuestMap([
+    {name:'Prayer', q:'How does prayer help me develop my relationship with God?'},
+    {name:'Discernment', q:'How can I develop a reflective and discerning heart?'},
+    {name:'Courage', q:'How can the Holy Spirit help me live my faith?'},
+    {name:'Community', q:'How can I participate actively in my Church and faith community?'},
+  ]));
+  areaQ('l4-lesson', 'l4', 'module4Lesson', 'What did you learn about God the Holy Spirit?');
+  areaQ('l4-understanding', 'l4', 'module4SpiritUnderstanding', 'How do you understand the role of the Holy Spirit in your life?');
+  areaQ('l4-prayer', 'l4', 'module4Prayer', 'How has prayer affected your relationship with God?');
+  areaQ('l4-discernment', 'l4', 'module4Discernment', 'What situation in your life requires discernment?');
+  areaQ('l4-community', 'l4', 'module4Community', 'How can you participate more actively in your Church or faith community?');
+  areaQ('l4-courage', 'l4', 'module4Courage', 'How can you become more courageous in living your faith?');
+  areaQ('l4-realization', 'l4', 'module4Realization', 'What was your biggest realization from this module?');
+  custom('l4-boss', 'l4', () => renderBoss({
+    name:'THE NOISE',
+    desc:'Distractions, busyness, social media, stress, fear, spiritual laziness, lack of reflection.',
+    message:'Can you recognize God\u2019s guidance when everything around you is loud?',
+    powerups:[
+      {icon:'🕯️', name:'Prayer'}, {icon:'🧭', name:'Discernment'},
+      {icon:'🔥', name:'Courage'}, {icon:'⛪', name:'Community'}
+    ]
+  }));
+  title('l4-creative-title', 'l4', {
+    eyebrow:'Creative Output IV',
+    heading:'"The Wind Within"',
+    body:[`A small flame moves through the screen. It represents the Holy Spirit. Follow it.`],
+    continueLabel:'Follow the Flame'
+  });
+  custom('l4-creative-wind', 'l4', () => renderWindPath([
+    'Prayer','Reflection','Discernment','Courage','Service','Witness','Community'
+  ]));
+  choiceQ('l4-creative-form', 'l4', 'module4CreativeForm', 'What creative form represents your experience of the Holy Spirit?',
+    ['Art','Video','Music','Poem','Photography','Animation','Other']);
+  areaQ('l4-creative-desc', 'l4', 'module4Creative', 'Describe your creative output.');
+  areaQ('l4-creative-meaning', 'l4', 'module4CreativeMeaning', 'What does your creative output represent?');
+  achievement('l4-achievement', 'l4', 'Walk by the Spirit',
+    'I learned that faith requires me to remain open to God\u2019s guidance and to allow the Spirit to shape how I live.', 700);
+
+  /* ===================== FINAL BOSS ===================== */
+
+  custom('fb-title', 'fb', () => renderFinalBossIntro());
+  areaQ('fb-challenge', 'fb', 'finalChallenge', 'What was the biggest challenge you faced during CFE 101?');
+  areaQ('fb-selfrealization', 'fb', 'finalSelfRealization', 'What did this course help you realize about yourself?');
+  areaQ('fb-growth', 'fb', 'faithGrowth', 'What part of your faith do you want to strengthen?');
+  areaQ('fb-futureaction', 'fb', 'futureAction', 'What will you do differently after CFE 101?');
+  custom('fb-defeated', 'fb', () => renderFinalBossDefeated());
+
+  /* ===================== SYNTHESIS ===================== */
+
+  custom('syn-map', 'syn', () => renderSynthesisMap());
+  areaQ('syn-main', 'syn', 'synthesisMain', 'Looking back at all four levels, what is the biggest thing you learned?');
+  areaQ('syn-god', 'syn', 'synthesisGod', 'How did your understanding of God change?');
+  areaQ('syn-faith', 'syn', 'synthesisFaith', 'How did your understanding of faith change?');
+  areaQ('syn-connection', 'syn', 'synthesisConnection', 'How did the four modules connect with one another?');
+  areaQ('syn-application', 'syn', 'synthesisApplication', 'How will you apply what you learned in everyday life?');
+  areaQ('syn-future', 'syn', 'synthesisFuture', 'How will you continue your relationship with God after this course?');
+  custom('syn-display', 'syn', () => renderSynthesisDisplay());
+
+  /* ===================== CONCLUSION ===================== */
+
+  areaQ('con-meaning', 'con', 'conclusionMeaning', 'What does CFE 101 mean to you now?');
+  areaQ('con-dailylife', 'con', 'conclusionDailyLife', 'How is CFE 101 relevant to your everyday life?');
+  areaQ('con-faith', 'con', 'conclusionFaith', 'How will CFE 101 affect your faith moving forward?');
+  areaQ('con-futuremessage', 'con', 'futureMessage', 'What message would you give to your future self?');
+  custom('con-display', 'con', () => renderConclusionDisplay());
+
+  /* ===================== FINAL ACHIEVEMENT ===================== */
+
+  custom('final', 'final', () => renderFinalAchievement(), {chromeless:true});
+
+  /* ===================== RENDER ENGINE ===================== */
+
+  const app = document.getElementById('app');
+
+  function esc(s){
+    return String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+  function nlToBr(s){ return esc(s).replace(/\n/g,'<br>'); }
+
+  function currentStep(){ return STEPS[STATE.idx]; }
+
+  function goTo(idOrIdx){
+    if (typeof idOrIdx === 'string'){
+      const i = STEPS.findIndex(s => s.id === idOrIdx);
+      if (i>=0) STATE.idx = i;
+    } else {
+      STATE.idx = idOrIdx;
+    }
+    save();
+    render();
+    window.scrollTo({top:0, behavior:'instant' in window ? 'instant' : 'auto'});
+  }
+  function goNext(){ if (STATE.idx < STEPS.length-1){ STATE.idx++; save(); render(); window.scrollTo(0,0);} }
+  let NAV_T = 0;
+  function navOk(){ const n = Date.now(); if (n - NAV_T < 280) return false; NAV_T = n; return true; }
+  function goBack(){
+    const st = currentStep();
+    if (st && (st.id==='howtoplay' || st.id==='about' || st.id==='pc-intro')){ goTo('start'); return; }
+    if (STATE.idx > 0){ STATE.idx--; save(); render(); window.scrollTo(0,0); }
+  }
+
+  const SAVE_VERSION = 2;
+  function savedIdx(){
+    const st = currentStep();
+    if (st && st.id==='journal-inline'){
+      if (typeof STATE._returnIdx==='number') return STATE._returnIdx;
+      const f = STEPS.findIndex(x=>x.id==='final'); return f>=0 ? f : 0;
+    }
+    return STATE.idx;
+  }
+  function save(){
+    let payload;
+    try{ payload = JSON.stringify({v:SAVE_VERSION, idx:savedIdx(), xp:STATE.xp, data:STATE.data, savedAt:Date.now()}); }
+    catch(e){ console.error('Faith Journey: could not serialise save', e); return; }
+    try{ localStorage.setItem(STORAGE_KEY, payload); }catch(e){ /* storage blocked or full */ }
+    try{
+      if (window.storage && window.storage.set){
+        const r = window.storage.set(STORAGE_KEY, payload, false);
+        if (r && r.catch) r.catch(()=>{});
+      }
+    }catch(e){}
+  }
+  function validSave(p){
+    return !!p && typeof p==='object' && Number.isFinite(p.idx) && !!p.data && typeof p.data==='object' && !Array.isArray(p.data);
+  }
+  async function load(){
+    let parsed = null;
+    try{
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw){ const q = JSON.parse(raw); if (validSave(q)) parsed = q; else localStorage.removeItem(STORAGE_KEY); }
+    }catch(e){ try{ localStorage.removeItem(STORAGE_KEY); }catch(_){} }
+    if (!parsed){
+      try{
+        if (window.storage && window.storage.get){
+          const res = await window.storage.get(STORAGE_KEY, false);
+          if (res && res.value){ const q = JSON.parse(res.value); if (validSave(q)) parsed = q; }
+        }
+      }catch(e){ /* no save available */ }
+    }
+    if (parsed){
+      let i = Math.floor(parsed.idx);
+      i = Math.max(0, Math.min(i, STEPS.length-1));
+      if (STEPS[i].id==='journal-inline'){ const f = STEPS.findIndex(x=>x.id==='final'); i = f>=0 ? f : 0; }
+      STATE.idx = i;
+      STATE.xp = Number.isFinite(parsed.xp) ? Math.max(0, parsed.xp) : 0;
+      STATE.data = parsed.data;
+    }
+    render();
+  }
+
+  function resetExploreState(){
+    clearCine();
+    EXPLORE.bossCleared = {}; EXPLORE.world = null; EXPLORE.lastLevelKey = null; EXPLORE.mode = 'walk';
+    EXPLORE.ui = null; EXPLORE.chat = null; EXPLORE.dialogueOpenForStepId = null; EXPLORE.pendingCineFinish = null; EXPLORE.arenaT = 0;
+    EXPLORE.parts = []; EXPLORE.floats = []; EXPLORE.rings = []; EXPLORE.slashes = []; EXPLORE.arrows = [];
+    exCinematic.classList.remove('show'); exCpBanner.classList.remove('show'); exSelect.classList.remove('show');
+    closeOv(); exitExploreVisuals();
+  }
+
+  async function resetAll(){
+    if (!confirm('Restart your entire journey? This clears all your answers.')) return;
+    STATE.idx = 0; STATE.xp = 0; STATE.data = {}; STATE._returnIdx = undefined;
+    try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
+    try{ if (window.storage && window.storage.delete) await window.storage.delete(STORAGE_KEY, false); }catch(e){}
+    resetExploreState();
+    render();
+    window.scrollTo(0,0);
+  }
+
+  function levelIndexFor(levelKey){ return LEVEL_META.findIndex(l=>l.key===levelKey); }
+
+  function renderTopbar(){
+    const hasProfile = !!STATE.data.playerName;
+    return `
+      <div class="topbar">
+        <div class="topbar-title">
+          <span class="flame" aria-hidden="true"></span>
+          <span>FAITH: THE JOURNEY</span>
+        </div>
+        <div class="topbar-actions">
+          ${hasProfile ? `<span class="xp-chip">✦ ${STATE.xp.toLocaleString()} XP</span>` : ``}
+          ${hasProfile ? `<button class="link-btn" data-action="journal">Journal View</button>` : ``}
+          <button class="link-btn" data-action="reset">Restart</button>
+        </div>
+      </div>`;
+  }
+
+  function renderPathTrack(levelKey){
+    if (!levelKey || levelKey==='gate') return '';
+    const curI = levelIndexFor(levelKey);
+    let html = `<div class="path-track">`;
+    LEVEL_META.forEach((l,i)=>{
+      if (l.key==='gate') return;
+      let cls = 'path-node';
+      if (i < curI) cls += ' done';
+      else if (i === curI) cls += ' current';
+      html += `<div class="${cls}" title="${l.key}">${l.label}</div>`;
+    });
+    html += `</div>`;
+    return html;
+  }
+
+  function render(){
+    const step = currentStep();
+
+    if (isExplorableStep(step)){
+      document.body.classList.add('explore-mode');
+      renderExplore(step);
+      return;
+    }
+    document.body.classList.remove('explore-mode');
+    if (typeof exitExploreVisuals === 'function') exitExploreVisuals();
+
+    const chromeless = !!step.chromeless;
+    let inner = '';
+    if (!chromeless){
+      inner += renderTopbar();
+      inner += `<main><div class="stage">`;
+      inner += renderPathTrack(step.level);
+    }
+
+    inner += computeStepBodyHtml(step);
+
+    if (!chromeless){
+      inner += `</div></main>`;
+    }
+
+    app.innerHTML = inner;
+    wireGlobalActions();
+    wireStepActions(step);
+  }
+
+  function wireGlobalActions(){
+    const j = app.querySelector('[data-action="journal"]');
+    if (j) j.addEventListener('click', ()=>{ STATE._returnIdx = STATE.idx; goTo('journal-inline'); });
+    const r = app.querySelector('[data-action="reset"]');
+    if (r) r.addEventListener('click', resetAll);
+  }
+
+  /* ---------- generic renderers ---------- */
+
+  function computeStepBodyHtml(step){
+    switch(step.kind){
+      case 'title': return renderTitleStep(step);
+      case 'text': return renderInputStep(step,'text');
+      case 'textarea': return renderInputStep(step,'textarea');
+      case 'choice': return renderChoiceStep(step);
+      case 'achievement': return renderAchievementStep(step);
+      case 'custom': return step.renderFn();
+      default: return '';
+    }
+  }
+
+  function renderNavButtons(canBack, nextLabel, nextEnabled, extra){
+    return `
+      <div class="footer-nav">
+        <div>${canBack ? `<button class="btn btn-ghost" data-nav="back">&larr; Back</button>` : `<span></span>`}</div>
+        <div>${extra||''}<button class="btn btn-primary" data-nav="next" ${nextEnabled===false?'disabled':''}>${nextLabel||'Continue'}</button></div>
+      </div>`;
+  }
+
+  function renderTitleStep(step){
+    let html = `<div class="card">`;
+    if (step.eyebrow) html += `<span class="eyebrow">${esc(step.eyebrow)}</span>`;
+    html += `<h1 class="headline">${esc(step.heading||'')}</h1>`;
+    if (step.subheading) html += `<p class="subline">${esc(step.subheading)}</p>`;
+    if (step.path && step.path.length){
+      html += `<div class="road">`;
+      step.path.forEach((p)=>{ html += `<div class="road-step"><div class="txt">${esc(p)}</div></div>`; });
+      html += `</div>`;
+    }
+    if (step.symbols && step.symbols.length){
+      html += `<div class="symbol-row">` + step.symbols.map(s=>`<span class="symbol-chip">${esc(s)}</span>`).join('') + `</div>`;
+    }
+    if (step.body && step.body.length){
+      html += `<div class="body-text">` + step.body.map(p=>`<p>${esc(p)}</p>`).join('') + `</div>`;
+    }
+    if (step.quest){
+      html += `<p class="quote-line">${esc(step.quest)}</p>`;
+    }
+    html += `</div>`;
+    html += renderNavButtons(STATE.idx>0, step.continueLabel||'Continue', true);
+    return html;
+  }
+
+  function renderInputStep(step, type){
+    const val = STATE.data[step.key] || '';
+    const filled = val.trim().length>0;
+    let html = `<div class="card">`;
+    html += `<label class="question" for="field-${step.id}">${esc(step.question)}</label>`;
+    if (type==='text'){
+      html += `<input type="text" id="field-${step.id}" placeholder="${esc(step.placeholder||'')}" value="${esc(val)}" />`;
+    } else {
+      html += `<textarea id="field-${step.id}" placeholder="${esc(step.placeholder||'Write freely...')}">${esc(val)}</textarea>`;
+    }
+    html += `<div class="hint">Your words become part of your portfolio.</div>`;
+    html += `</div>`;
+    html += renderNavButtons(true, 'Continue', filled);
+    return html;
+  }
+
+  function renderChoiceStep(step){
+    const val = STATE.data[step.key] || '';
+    let html = `<div class="card">`;
+    html += `<label class="question">${esc(step.question)}</label>`;
+    html += `<div class="choices">` + step.options.map(opt=>{
+      const sel = val===opt ? ' selected':'';
+      return `<button type="button" class="choice-btn${sel}" data-choice="${esc(opt)}">${esc(opt)}</button>`;
+    }).join('') + `</div>`;
+    html += `</div>`;
+    html += renderNavButtons(true, 'Continue', !!val);
+    return html;
+  }
+
+  function renderAchievementStep(step){
+    let html = `<div class="card center-col">`;
+    html += `<div class="eyebrow">Achievement Unlocked</div>`;
+    html += `<div class="trophy">🏆</div>`;
+    html += `<h2 class="headline">${esc(step.name)}</h2>`;
+    html += `<p class="body-text">${esc(step.desc)}</p>`;
+    html += `<div class="xp-gain">+ ${step.xp} FAITH XP</div>`;
+    html += `</div>`;
+    html += renderNavButtons(true, 'Continue Journey', true);
+    return html;
+  }
+
+  /* ---------- bespoke custom screens ---------- */
+
+  function renderStart(){
+    return `
+    <div class="start-wrap">
+      <div class="stars"></div>
+      <div class="start-inner">
+        <div id="prelude1" class="prelude">Every journey begins with a single step.</div>
+        <div id="prelude2" class="prelude" style="margin-top:-6px;">But where does the journey begin?</div>
+        <div id="titleblock" class="start-title" style="margin-top:26px;">
+          <span class="flame start-flame-big" aria-hidden="true"></span>
+          <h1 class="game-title">FAITH:<br>THE JOURNEY</h1>
+          <div class="game-sub">"Walking With God Through CFE 101"</div>
+          <div class="game-tag">Faith is a journey, not a destination.</div>
+          <div class="start-buttons">
+            <button class="btn btn-primary start-btn" data-go="pc-intro">Start Journey</button>
+            <button class="btn start-btn" data-go="howtoplay">How to Play</button>
+            <button class="btn start-btn" data-go="about">About This Portfolio</button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  function renderHowToPlay(){
+    return `
+    <main style="padding:60px 20px;"><div class="stage">
+      <div class="card">
+        <span class="eyebrow">How to Play</span>
+        <h1 class="headline">You are the player.</h1>
+        <div class="body-text">
+          <p>This is not a game about defeating enemies.</p>
+          <p>It is a journey of discovering God\u2019s presence and reflecting on your own faith.</p>
+        </div>
+        <div class="road" style="margin-top:24px;">
+          <div class="road-step"><div class="label">Level I</div><div class="txt">God\u2019s Journey With His People</div></div>
+          <div class="road-step"><div class="label">Level II</div><div class="txt">God the Father</div></div>
+          <div class="road-step"><div class="label">Level III</div><div class="txt">God the Son</div></div>
+          <div class="road-step"><div class="label">Level IV</div><div class="txt">God the Holy Spirit</div></div>
+        </div>
+        <div class="body-text">
+          <p>At every level, you will <strong style="color:var(--ink)">discover, reflect, create,</strong> and <strong style="color:var(--ink)">respond.</strong></p>
+          <p style="font-style:italic; color:var(--gold);">Your answers become your portfolio.</p>
+        </div>
+      </div>
+      ${renderNavButtons(true,'Back to Start',true)}
+    </div></main>`;
+  }
+
+  function renderAbout(){
+    return `
+    <main style="padding:60px 20px;"><div class="stage">
+      <div class="card">
+        <span class="eyebrow">About This Portfolio</span>
+        <h1 class="headline">A journal, disguised as a journey.</h1>
+        <div class="body-text">
+          <p>This portfolio was built for CFE 101. Every level corresponds to a required module, and every reflection you write becomes part of the four required sections: the <strong style="color:var(--ink)">Introduction</strong>, the <strong style="color:var(--ink)">four Creative Outputs</strong>, the <strong style="color:var(--ink)">Synthesis</strong>, and the <strong style="color:var(--ink)">Conclusion</strong>.</p>
+          <p>You can read the finished portfolio at any time from the <strong style="color:var(--ink)">Journal View</strong> once your journey begins.</p>
+        </div>
+      </div>
+      ${renderNavButtons(true,'Back to Start',true)}
+    </div></main>`;
+  }
+
+  function renderPlayerProfile(){
+    const d = STATE.data;
+    return `
+    <div class="card center-col">
+      <span class="eyebrow">Player Profile Complete</span>
+      <h1 class="headline">${esc(d.playerName||'Traveler')}</h1>
+      <div class="body-text">
+        <p class="mono" style="color:var(--ink-dim); font-size:13px;">PROGRAM &nbsp;·&nbsp; ${esc(d.playerProgram||'—')}</p>
+        <p class="mono" style="color:var(--ink-dim); font-size:13px; margin-top:-8px;">YEAR / SECTION &nbsp;·&nbsp; ${esc(d.playerYearSection||'—')}</p>
+      </div>
+      <div class="symbol-row">
+        <span class="symbol-chip">FAITH XP: 0</span>
+        <span class="symbol-chip">STATUS: BEGINNING</span>
+      </div>
+    </div>
+    ${renderNavButtons(true,'Begin Journey',true)}`;
+  }
+
+  function renderMyStory(){
+    const d = STATE.data;
+    return `
+    <div class="card">
+      <span class="eyebrow">Introduction</span>
+      <h1 class="headline">My Story</h1>
+      <div class="qa"><div class="q">My name</div><div class="a">${esc(d.playerName)}</div></div>
+      <div class="qa"><div class="q">My program</div><div class="a">${esc(d.playerProgram)}</div></div>
+      <div class="qa"><div class="q">My year / section</div><div class="a">${esc(d.playerYearSection)}</div></div>
+      <div class="qa"><div class="q">What I thought faith meant</div><div class="a">${nlToBr(d.faithBefore)}</div></div>
+      <div class="qa"><div class="q">What I hoped to discover</div><div class="a">${nlToBr(d.faithExpectation)}</div></div>
+    </div>
+    ${renderNavButtons(true,'Continue',true)}`;
+  }
+
+  function renderQuestMap(quests){
+    let html = `<div class="card">
+      <span class="eyebrow">Waypoints</span>
+      <h1 class="headline">The Quests Ahead</h1>
+      <p class="body-text">Tap each waypoint to see what it asks of you.</p>
+      <div class="node-grid">`;
+    quests.forEach((qs,i)=>{
+      html += `<div class="node-card" data-toggle="quest-${i}">
+        <div class="n-title">${i+1}. ${esc(qs.name)}</div>
+        <div class="n-body">${esc(qs.q)}</div>
+      </div>`;
+    });
+    html += `</div></div>`;
+    html += renderNavButtons(true,'Continue',true);
+    return html;
+  }
+
+  function renderRoad(items){
+    let html = `<div class="card">
+      <span class="eyebrow">The Road Through Time</span>
+      <div class="road">`;
+    items.forEach(it=>{
+      const val = it.text();
+      html += `<div class="road-step">
+        <div class="label">${esc(it.label)}</div>
+        <div class="txt">${val && val.trim() ? nlToBr(val) : '<span class="empty-a">Not yet written.</span>'}</div>
+      </div>`;
+    });
+    html += `</div></div>`;
+    html += renderNavButtons(true,'Continue',true);
+    return html;
+  }
+
+  function renderNodeGrid(nodes, introText){
+    let html = `<div class="card">`;
+    if (introText) html += `<p class="body-text" style="margin-bottom:6px;">${esc(introText)}</p>`;
+    html += `<div class="node-grid">`;
+    nodes.forEach((n,i)=>{
+      html += `<div class="node-card" data-toggle="node-${i}">
+        <div class="n-title">${esc(n.title)}</div>
+        <div class="n-body">${esc(n.body)}</div>
+      </div>`;
+    });
+    html += `</div></div>`;
+    html += renderNavButtons(true,'Continue',true);
+    return html;
+  }
+
+  function renderWindPath(stages){
+    let html = `<div class="card">
+      <span class="eyebrow">The Wind Within</span>
+      <div class="road">`;
+    stages.forEach((s)=>{
+      html += `<div class="road-step"><div class="txt" style="display:flex; align-items:center; gap:10px;"><span class="flame" aria-hidden="true"></span> ${esc(s)}</div></div>`;
+    });
+    html += `</div></div>`;
+    html += renderNavButtons(true,'Continue',true);
+    return html;
+  }
+
+  function renderBoss(cfg){
+    LAST_BOSS_CFG = cfg;
+    let html = `<div class="boss-card">
+      <div class="eyebrow" style="color:var(--ember);">Boss Battle</div>
+      <div class="boss-name">${esc(cfg.name)}</div>
+      <p class="body-text">${esc(cfg.desc)}</p>
+      <p class="quote-line" style="border-color:var(--ember); text-align:left;">"${esc(cfg.message)}"</p>
+      <div class="power-badges">`;
+    cfg.powerups.forEach(p=>{
+      html += `<span class="power-badge">${p.icon} ${esc(p.name)}</span>`;
+    });
+    html += `</div>`;
+    const withDesc = cfg.powerups.find(p=>p.desc);
+    if (withDesc) html += `<p class="body-text" style="margin-top:16px; font-style:italic;">${esc(withDesc.desc)}</p>`;
+    html += `</div>`;
+    html += renderNavButtons(true,'Overcome',true);
+    return html;
+  }
+
+  function renderFinalBossIntro(){
+    return `
+    <div class="card center-col">
+      <span class="eyebrow" style="color:var(--ember);">Final Boss</span>
+      <h1 class="headline">The Old Me</h1>
+      <p class="body-text">A shadow version of the player &mdash; doubt, fear, distraction, spiritual laziness, inconsistency, selfishness, discouragement.</p>
+    </div>
+    ${renderNavButtons(true,'Face It',true)}`;
+  }
+
+  function renderFinalBossDefeated(){
+    return `
+    <div class="card center-col">
+      <span class="eyebrow">Final Boss Defeated</span>
+      <h1 class="headline">Not because every struggle disappeared.</h1>
+      <p class="quote-line">I learned how to face my struggles with God.</p>
+    </div>
+    ${renderNavButtons(true,'Continue to Synthesis',true)}`;
+  }
+
+  function renderSynthesisMap(){
+    const items = [
+      ['LEVEL I','God\u2019s Journey With His People','God has always been present.'],
+      ['LEVEL II','God the Father','I discovered God\u2019s love and relationship with me.'],
+      ['LEVEL III','God the Son','I encountered Christ and His example.'],
+      ['LEVEL IV','God the Holy Spirit','I learned to listen, discern, and continue walking.'],
+      ['ME','My journey continues.', ''],
+    ];
+    let html = `<div class="card">
+      <span class="eyebrow">Synthesis</span>
+      <h1 class="headline">The Journey in One Map</h1>
+      <div class="road">`;
+    items.forEach(it=>{
+      html += `<div class="road-step"><div class="label">${esc(it[0])}</div><div class="txt" style="color:var(--ink);">${esc(it[1])}</div>${it[2]?`<div class="txt" style="font-style:italic;">${esc(it[2])}</div>`:''}</div>`;
+    });
+    html += `</div></div>`;
+    html += renderNavButtons(true,'Continue',true);
+    return html;
+  }
+
+  function renderSynthesisDisplay(){
+    const d = STATE.data;
+    const rows = [
+      ['Looking back at all four levels, what is the biggest thing you learned?', d.synthesisMain],
+      ['How did your understanding of God change?', d.synthesisGod],
+      ['How did your understanding of faith change?', d.synthesisFaith],
+      ['How did the four modules connect with one another?', d.synthesisConnection],
+      ['How will you apply what you learned in everyday life?', d.synthesisApplication],
+      ['How will you continue your relationship with God after this course?', d.synthesisFuture],
+    ];
+    let html = `<div class="card">
+      <span class="eyebrow">Synthesis</span>
+      <h1 class="headline">My Journal Entry</h1>`;
+    rows.forEach(r=>{ html += `<div class="qa"><div class="q">${esc(r[0])}</div><div class="a">${nlToBr(r[1])}</div></div>`; });
+    html += `</div>`;
+    html += renderNavButtons(true,'Continue to Conclusion',true);
+    return html;
+  }
+
+  function renderConclusionDisplay(){
+    const d = STATE.data;
+    const rows = [
+      ['What does CFE 101 mean to you now?', d.conclusionMeaning],
+      ['How is CFE 101 relevant to your everyday life?', d.conclusionDailyLife],
+      ['How will CFE 101 affect your faith moving forward?', d.conclusionFaith],
+      ['What message would you give to your future self?', d.futureMessage],
+    ];
+    let html = `<div class="card">
+      <span class="eyebrow">Conclusion</span>
+      <h1 class="headline">The Journey Continues</h1>`;
+    rows.forEach(r=>{ html += `<div class="qa"><div class="q">${esc(r[0])}</div><div class="a">${nlToBr(r[1])}</div></div>`; });
+    html += `<div style="margin-top:22px; padding-top:20px; border-top:1px solid var(--line);">`;
+    [
+      'CFE 101 may have an ending, but my journey with God does not.',
+      'God has journeyed with His people.',
+      'I have learned to recognize Him as Father.',
+      'I have encountered Him through the Son.',
+      'I continue walking through the guidance of the Holy Spirit.',
+      'Now, the journey is mine to continue.'
+    ].forEach(line=>{ html += `<p class="quote-line">${esc(line)}</p>`; });
+    html += `</div></div>`;
+    html += renderNavButtons(true,'Finish the Journey',true);
+    return html;
+  }
+
+  function renderFinalAchievement(){
+    const d = STATE.data;
+    return `
+    <div class="start-wrap">
+      <div class="stars"></div>
+      <div class="start-inner">
+        <div class="trophy">🏆</div>
+        <div class="eyebrow" style="text-align:center;">Achievement Unlocked</div>
+        <h1 class="game-title" style="font-size:clamp(30px,6vw,46px);">STILL WALKING</h1>
+        <div class="game-sub">${esc(d.playerName||'Traveler')}\u2019S FAITH JOURNEY</div>
+        <div class="symbol-row">
+          <span class="symbol-chip">LEVELS COMPLETED: 4 / 4</span>
+          <span class="symbol-chip">CREATIVE OUTPUTS: 4 / 4</span>
+          <span class="symbol-chip">FAITH XP: 2,200</span>
+        </div>
+        <p class="quote-line" style="text-align:left; margin:26px auto; max-width:420px;">THE JOURNEY CONTINUES</p>
+        <div class="start-buttons">
+          <button class="btn btn-primary start-btn" data-action="journal-final">View Full Journal</button>
+          <button class="btn start-btn" data-action="print">Print / Save as PDF</button>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  /* ---------- Journal (compiled academic view) ---------- */
+
+  function fieldRow(q,key){
+    const v = STATE.data[key];
+    return `<div class="qa"><div class="q">${esc(q)}</div><div class="a">${v && v.trim() ? nlToBr(v) : '<span class="empty-a">Not yet reached.</span>'}</div></div>`;
+  }
+
+  function renderJournal(){
+    const d = STATE.data;
+    let html = `
+      <div class="topbar">
+        <div class="topbar-title"><span class="flame"></span><span>JOURNAL VIEW &mdash; ${esc(d.playerName||'Untitled')}</span></div>
+        <div class="topbar-actions">
+          <button class="link-btn" data-action="print">Print</button>
+          <button class="link-btn" data-action="return">Return to Journey</button>
+        </div>
+      </div>
+      <main><div class="stage" style="max-width:760px;">
+        <div class="card">
+          <div class="journal-section">
+            <div class="journal-heading">Section 1 &middot; Introduction</div>
+            <h2 class="journal-title">My Story</h2>
+            <div class="qa"><div class="q">Name</div><div class="a">${esc(d.playerName)||'<span class="empty-a">Not yet reached.</span>'}</div></div>
+            <div class="qa"><div class="q">Program</div><div class="a">${esc(d.playerProgram)||'<span class="empty-a">Not yet reached.</span>'}</div></div>
+            <div class="qa"><div class="q">Year / Section</div><div class="a">${esc(d.playerYearSection)||'<span class="empty-a">Not yet reached.</span>'}</div></div>
+            ${fieldRow('What I thought faith meant, before CFE 101','faithBefore')}
+            ${fieldRow('What I hoped to discover','faithExpectation')}
+            ${fieldRow('What I want this journey to change or deepen in me','journeyExpectation')}
+          </div>
+
+          <div class="journal-section">
+            <div class="journal-heading">Section 2 &middot; Creative Output I &mdash; God\u2019s Journey With His People</div>
+            <h2 class="journal-title">The Road Through Time</h2>
+            ${fieldRow('Most important lesson from Module 1','module1Lesson')}
+            ${fieldRow('Bible story, person, or idea that affected me most','module1BiblicalConnection')}
+            ${fieldRow('How this module helped me understand God\u2019s relationship with His people','module1GodRelationship')}
+            ${fieldRow('Where I have personally experienced God\u2019s presence','module1PersonalExperience')}
+            ${fieldRow('What challenged my understanding or faith','module1Challenge')}
+            ${fieldRow('Realization gained','module1Realization')}
+            ${fieldRow('Creative form','module1CreativeForm')}
+            ${fieldRow('Description of creative output','module1Creative')}
+            ${fieldRow('What the creative output represents','module1CreativeMeaning')}
+          </div>
+
+          <div class="journal-section">
+            <div class="journal-heading">Section 2 &middot; Creative Output II &mdash; God the Father</div>
+            <h2 class="journal-title">The Father\u2019s House</h2>
+            ${fieldRow('What I learned about God the Father','module2Lesson')}
+            ${fieldRow('Quality of God the Father that stood out most','module2FatherQuality')}
+            ${fieldRow('How this quality relates to my life','module2PersonalConnection')}
+            ${fieldRow('Experience of God\u2019s care or guidance','module2GodExperience')}
+            ${fieldRow('How this module changed my understanding of God','module2Realization')}
+            ${fieldRow('Creative form','module2CreativeForm')}
+            ${fieldRow('Description of creative output','module2Creative')}
+            ${fieldRow('What it means to me','module2CreativeMeaning')}
+          </div>
+
+          <div class="journal-section">
+            <div class="journal-heading">Section 2 &middot; Creative Output III &mdash; God the Son</div>
+            <h2 class="journal-title">Following His Footsteps</h2>
+            ${fieldRow('What I learned about God the Son','module3Lesson')}
+            ${fieldRow('Teaching or example of Jesus that impacted me most','module3JesusTeaching')}
+            ${fieldRow('What Jesus means to me personally','module3PersonalMeaning')}
+            ${fieldRow('How I have experienced Christ in my life','module3ChristExperience')}
+            ${fieldRow('How I can witness my faith through my actions','module3Witness')}
+            ${fieldRow('How I can respect other faith traditions while remaining faithful to my own','module3Respect')}
+            ${fieldRow('Realization after studying God the Son','module3Realization')}
+            ${fieldRow('Creative form','module3CreativeForm')}
+            ${fieldRow('Description of creative output','module3Creative')}
+            ${fieldRow('What the creative output says about my relationship with Christ','module3CreativeMeaning')}
+          </div>
+
+          <div class="journal-section">
+            <div class="journal-heading">Section 2 &middot; Creative Output IV &mdash; God the Holy Spirit</div>
+            <h2 class="journal-title">The Wind Within</h2>
+            ${fieldRow('What I learned about God the Holy Spirit','module4Lesson')}
+            ${fieldRow('How I understand the Spirit\u2019s role in my life','module4SpiritUnderstanding')}
+            ${fieldRow('How prayer has affected my relationship with God','module4Prayer')}
+            ${fieldRow('A situation in my life that requires discernment','module4Discernment')}
+            ${fieldRow('How I can participate more actively in my Church / faith community','module4Community')}
+            ${fieldRow('How I can become more courageous in living my faith','module4Courage')}
+            ${fieldRow('Biggest realization from this module','module4Realization')}
+            ${fieldRow('Creative form','module4CreativeForm')}
+            ${fieldRow('Description of creative output','module4Creative')}
+            ${fieldRow('What the creative output represents','module4CreativeMeaning')}
+          </div>
+
+          <div class="journal-section">
+            <div class="journal-heading">Facing the Final Boss &mdash; The Old Me</div>
+            ${fieldRow('Biggest challenge faced during CFE 101','finalChallenge')}
+            ${fieldRow('What this course helped me realize about myself','finalSelfRealization')}
+            ${fieldRow('Part of my faith I want to strengthen','faithGrowth')}
+            ${fieldRow('What I will do differently after CFE 101','futureAction')}
+          </div>
+
+          <div class="journal-section">
+            <div class="journal-heading">Section 3 &middot; Synthesis</div>
+            <h2 class="journal-title">The Journey in One Map</h2>
+            ${fieldRow('Biggest thing learned across all four levels','synthesisMain')}
+            ${fieldRow('How my understanding of God changed','synthesisGod')}
+            ${fieldRow('How my understanding of faith changed','synthesisFaith')}
+            ${fieldRow('How the four modules connected with one another','synthesisConnection')}
+            ${fieldRow('How I will apply what I learned in everyday life','synthesisApplication')}
+            ${fieldRow('How I will continue my relationship with God after this course','synthesisFuture')}
+          </div>
+
+          <div class="journal-section">
+            <div class="journal-heading">Section 4 &middot; Conclusion</div>
+            <h2 class="journal-title">The Journey Continues</h2>
+            ${fieldRow('What CFE 101 means to me now','conclusionMeaning')}
+            ${fieldRow('How CFE 101 is relevant to my everyday life','conclusionDailyLife')}
+            ${fieldRow('How CFE 101 will affect my faith moving forward','conclusionFaith')}
+            ${fieldRow('Message to my future self','futureMessage')}
+            <p class="quote-line" style="margin-top:18px;">CFE 101 may have an ending, but my journey with God does not.</p>
+          </div>
+        </div>
+      </div></main>`;
+    return html;
+  }
+
+  /* register the journal as a pseudo-step reachable via goTo */
+  STEPS.push({id:'journal-inline', level:null, kind:'custom', chromeless:true, renderFn: renderJournal});
+
+  /* ===================== EVENT WIRING PER STEP ===================== */
+
+  function wireStepActions(step){
+    // start / gate nav buttons using data-go
+    app.querySelectorAll('[data-go]').forEach(btn=>{
+      btn.addEventListener('click', ()=> goTo(btn.getAttribute('data-go')));
+    });
+
+    // generic back/next
+    const backBtn = app.querySelector('[data-nav="back"]');
+    if (backBtn) backBtn.addEventListener('click', ()=>{ if (navOk()) goBack(); });
+    const nextBtn = app.querySelector('[data-nav="next"]');
+    if (nextBtn) nextBtn.addEventListener('click', ()=> handleNext(step));
+
+    // text/textarea live binding
+    if (step.kind==='text' || step.kind==='textarea'){
+      const field = document.getElementById('field-'+step.id);
+      if (field){
+        field.addEventListener('input', ()=>{
+          const filled = field.value.trim().length>0;
+          // never overwrite an existing answer with an empty value
+          if (filled){ STATE.data[step.key] = field.value; save(); }
+          const nb = app.querySelector('[data-nav="next"]');
+          if (nb) nb.disabled = !filled;
+        });
+        if (step.kind==='text'){
+          field.addEventListener('keydown', e=>{ if (e.key==='Enter'){ e.preventDefault(); handleNext(step); } });
+        }
+        if (!(window.matchMedia && window.matchMedia('(pointer:coarse)').matches)) field.focus();
+      }
+    }
+
+    // choice buttons
+    if (step.kind==='choice'){
+      app.querySelectorAll('[data-choice]').forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+          STATE.data[step.key] = btn.getAttribute('data-choice');
+          app.querySelectorAll('[data-choice]').forEach(b=>b.classList.remove('selected'));
+          btn.classList.add('selected');
+          const nb = app.querySelector('[data-nav="next"]');
+          if (nb) nb.disabled = false;
+        });
+      });
+    }
+
+    // achievement xp bump
+    if (step.kind==='achievement'){
+      const A = STATE.data.achieved = STATE.data.achieved || {};
+      if (!A[step.id]){ A[step.id] = 1; STATE.xp += step.xp; save(); }
+      const chip = app.querySelector('.xp-chip');
+      if (chip) chip.textContent = '✦ ' + STATE.xp.toLocaleString() + ' XP';
+    }
+
+    // toggle nodes/quests
+    app.querySelectorAll('[data-toggle]').forEach(el=>{
+      el.addEventListener('click', ()=> el.classList.toggle('open'));
+    });
+
+    // journal from final screen
+    const jf = app.querySelector('[data-action="journal-final"]');
+    if (jf) jf.addEventListener('click', ()=>{ STATE._returnIdx = STATE.idx; goTo('journal-inline'); });
+
+    const ret = app.querySelector('[data-action="return"]');
+    if (ret) ret.addEventListener('click', ()=>{ goTo(typeof STATE._returnIdx==='number' ? STATE._returnIdx : STATE.idx); });
+
+    const pr = app.querySelector('[data-action="print"]');
+    if (pr) pr.addEventListener('click', ()=> window.print());
+
+    // start screen prelude sequencing
+    if (step.id==='start'){
+      const p1 = document.getElementById('prelude1');
+      const p2 = document.getElementById('prelude2');
+      const tb = document.getElementById('titleblock');
+      if (STATE._preludeDone || STATE.data.playerName){ if(tb) tb.classList.add('show'); }
+      else {
+        const alive = ()=> currentStep().id==='start';
+        setTimeout(()=>{ if(alive() && p1) p1.classList.add('show'); }, 200);
+        setTimeout(()=>{ if(alive()){ if(p1) p1.classList.remove('show'); if(p2) p2.classList.add('show'); } }, 2400);
+        setTimeout(()=>{ if(alive()){ if(p2) p2.classList.remove('show'); if(tb) tb.classList.add('show'); STATE._preludeDone = true; } }, 4400);
+      }
+    }
+  }
+
+  function handleNext(step){
+    if (step !== currentStep()) return;
+    if (step.kind==='text' || step.kind==='textarea'){
+      const field = document.getElementById('field-'+step.id);
+      if (field && field.value.trim().length===0){ field.focus(); return; }
+      if (field) STATE.data[step.key] = field.value.trim();
+    }
+    if (step.kind==='choice' && !STATE.data[step.key]) return;
+    if (!navOk()) return;
+    if (step.id==='howtoplay' || step.id==='about'){ goTo('start'); return; }
+    goNext();
+  }
+
+  /* ===================== EXPLORE ENGINE (2D world layer) =====================
+     This layer does not alter STATE, STEPS, save/load, or the question content.
+     It only decides HOW a given step is presented: as a walkable scene with an
+     NPC/object you approach and press [E] on, instead of an always-visible card.
+     The exact same computeStepBodyHtml(step) + wireStepActions(step) used by the
+     classic renderer are reused here, so every question, field, and Continue
+     button behaves identically to before. */
+
+  const EXPLORE_LEVELS = ['l1','l2','l3','l4'];
+  const LEVEL_THEME = {
+    l1:{ name:'God\u2019s Journey With His People', kind:'wilderness', sky:['#3a2c1d','#5c4326'], ground:'#5c4126' },
+    l2:{ name:'God the Father',                     kind:'home',       sky:['#2a1f3d','#5a3e5c'], ground:'#6a4c3d' },
+    l3:{ name:'God the Son',                        kind:'road',       sky:['#152f2f','#295450'], ground:'#33574a' },
+    l4:{ name:'God the Holy Spirit',                kind:'spirit',     sky:['#080c17','#141225'], ground:'#181530' },
+  };
+
+  const mainTitleIdByLevel = {};
+  EXPLORE_LEVELS.forEach(lv=>{ const s = STEPS.find(x=>x.level===lv); if (s) mainTitleIdByLevel[lv]=s.id; });
+
+  function isBossStep(step){ return EXPLORE_LEVELS.includes(step.level) && step.id === step.level+'-boss'; }
+  function isExplorableStep(step){
+    if (!EXPLORE_LEVELS.includes(step.level)) return false;
+    if (step.kind==='achievement') return false;
+    if (step.id===mainTitleIdByLevel[step.level]) return false;
+    return true;
+  }
+  function levelWaypointSteps(levelKey){
+    return STEPS.filter(s=> s.level===levelKey && s.id!==mainTitleIdByLevel[levelKey] && s.kind!=='achievement' && s.id!==levelKey+'-boss');
+  }
+
+  function shortQ(q){
+    if (!q) return '';
+    const parts = q.split(' ');
+    return parts.slice(0,5).join(' ') + (parts.length>5?'\u2026':'');
+  }
+  function prettify(s){ return s.replace(/-/g,' ').replace(/\b\w/g, c=>c.toUpperCase()); }
+  function waypointLabel(step){
+    if (step.kind==='title') return (step.heading||'A New Chapter').replace(/["\u201c\u201d]/g,'');
+    if (step.kind==='choice') return 'Choose \u00b7 '+shortQ(step.question);
+    if (step.kind==='text' || step.kind==='textarea') return 'Reflect \u00b7 '+shortQ(step.question);
+    if (step.kind==='custom') return prettify((step.id.split('-').slice(1).join(' '))||'Discover');
+    return 'Waypoint';
+  }
+
+  /* ===================== ASSET CONFIG (edit sprite paths here) =====================
+     Each character: src = optional PNG sheet. Sheet grid is 24x32 per frame, rows:
+     0 idle(2) 1 walk/run(4) 2 attack(5) 3 hurt(1) 4 victory(3) 5 interact(2) 6 defeat(2).
+     If src is empty or fails to load, the built-in pixel-art sprite is used. */
+  const CHARACTER_ASSETS = {
+    female:  {name:'FEMALE ADVENTURER', type:'Adventurer', desc:'Walks the path with courage and faith.', src:'', pal:{hair:'#6b3f1d',skin:'#f1c9a0',tunic:'#2f7d6b',trim:'#e3a94d',boots:'#4a2f1a'}},
+    male:    {name:'MALE ADVENTURER',   type:'Adventurer', desc:'Faces challenges while continuing the journey.', src:'', pal:{hair:'#5a3820',skin:'#e8b88a',tunic:'#3b5ba8',trim:'#d9d2bd',boots:'#3a2a1a'}},
+    fwarrior:{name:'FEMALE WARRIOR',    type:'Warrior',    desc:'Represents courage when facing spiritual struggles.', src:'', pal:{hair:'#8a2f2f',skin:'#f1c9a0',tunic:'#aab4c8',trim:'#cf6b47',boots:'#4a3f55'}},
+    mwarrior:{name:'MALE WARRIOR',      type:'Warrior',    desc:'Stands firm when faith is tested.', src:'', pal:{hair:'#23232c',skin:'#d9a273',tunic:'#c9a23a',trim:'#7a2a2a',boots:'#3a3030'}}
+  };
+  const NPC_PALS = [
+    {hair:'#6b3f1d',skin:'#f1c9a0',tunic:'#8a5a3a',trim:'#e3a94d',boots:'#3a2a1a'},
+    {hair:'#23232c',skin:'#d9a273',tunic:'#5a6a9a',trim:'#d9d2bd',boots:'#3a3030'},
+    {hair:'#2f7d3a',skin:'#f1c9a0',tunic:'#3f7d4a',trim:'#e3a94d',boots:'#4a2f1a'},
+    {hair:'#c9c2b0',skin:'#e8b88a',tunic:'#7a4a8a',trim:'#e3a94d',boots:'#3a2a1a'}
+  ];
+  const ANIMS = {
+    idle:{row:0,n:2,fps:3,loop:true}, walk:{row:1,n:4,fps:8,loop:true}, run:{row:1,n:4,fps:13,loop:true},
+    attack:{row:2,n:5,fps:15,loop:false}, attack2:{row:2,n:5,fps:15,loop:false}, attack3:{row:2,n:5,fps:15,loop:false},
+    hurt:{row:3,n:1,fps:4,loop:false}, victory:{row:4,n:3,fps:5,loop:true},
+    interact:{row:5,n:2,fps:4,loop:false}, defeat:{row:6,n:2,fps:3,loop:false}
+  };
+  const POSES = {
+    0:[{b:0},{b:1}],
+    1:[{l:1,w:1,b:1},{l:0,w:0,b:0},{l:-1,w:-1,b:1},{l:0,w:0,b:0}],
+    2:[{a:2},{a:2,lean:-1},{a:1,lean:2},{a:1,lean:2},{a:0}],
+    3:[{lean:-2,b:1}],
+    4:[{a:2},{a:2,b:1},{a:2}],
+    5:[{a:1},{a:1,b:1}],
+    6:[{d:5,lean:-3},{d:10,lean:-5}]
+  };
+
+  /* ---------- procedural pixel sprites ---------- */
+  function R(g,x,y,w,h,c){ g.fillStyle=c; g.fillRect(x,y,w,h); }
+  function drawChar(g,ox,oy,P,p,v){
+    v=v||0; const d=p.d||0, bob=(p.b||0)+d, X=ox+(p.lean||0), l=p.l||0, w=p.w||0, a=p.a||0, K='#1a1020';
+    const leg=(x,s)=>{ R(g,x,oy+21+d,5,9-d,K); R(g,x+1,oy+22+d-(s>0?2:0),3,7-d,P.boots); };
+    if(v===0){ leg(ox+6+l*2,l); leg(ox+13-l*2,-l); } else { leg(ox+6,l); leg(ox+13,-l); }
+    R(g,X+(v?2:4),oy+12+bob-w*2,3,8,P.skin);
+    R(g,X+5,oy+10+bob,14,13,K); R(g,X+6,oy+11+bob,12,11,P.tunic); R(g,X+6,oy+19+bob,12,2,P.trim);
+    R(g,X+6,oy+1+bob,12,11,K); R(g,X+7,oy+4+bob,10,8,P.skin);
+    if(v===2) R(g,X+6,oy+1+bob,12,10,P.hair); else { R(g,X+6,oy+1+bob,12,5,P.hair); R(g,X+6,oy+4+bob,2,6,P.hair); if(v===1) R(g,X+16,oy+4+bob,2,6,P.hair); }
+    if(v===0){ R(g,X+12,oy+7+bob,2,2,K); R(g,X+16,oy+7+bob,2,2,K); } else if(v===1){ R(g,X+9,oy+7+bob,2,2,K); R(g,X+14,oy+7+bob,2,2,K); }
+    R(g,X+(v?19:18),a===2?oy+3+bob:oy+12+bob+w*2,3,a===2?9:8,P.skin);
+  }
+  function makeSheet(P){
+    const c=document.createElement('canvas'); c.width=24*5; c.height=32*21; const g=c.getContext('2d');
+    for(let v=0;v<3;v++) Object.keys(POSES).forEach(row=>POSES[row].forEach((p,i)=>drawChar(g,i*24,(v*7+(+row))*32,P,p,v)));
+    return c;
+  }
+  function drawBossFrame(g,kind,f,ox){
+    const b=f===1?1:(f===3?9:0), hurt=f===2||f===3, O='#120c14';
+    if(kind==='forgetting'){
+      R(g,ox+10,14+b,28,28,O); R(g,ox+12,16+b,24,24,hurt?'#5a3c36':'#2b2220'); R(g,ox+14,38,6,9,O); R(g,ox+28,38,6,9,O);
+      [12,34].forEach(x=>{R(g,ox+x,4+b,3,14,'#6b4a2a');R(g,ox+x-4,6+b,4,3,'#6b4a2a');R(g,ox+x+3,9+b,4,3,'#6b4a2a');});
+      R(g,ox+16,24+b,5,4,'#ffb347'); R(g,ox+27,24+b,5,4,'#ffb347'); R(g,ox+14,18+b,6,3,'#3f6b3a'); R(g,ox+30,32+b,8,3,'#3f6b3a');
+    } else if(kind==='doubt'){
+      for(let i=0;i<10;i++){ const w=14+i*2; R(g,ox+24-w/2,8+i*4+b,w,5,i%2?'#1b1633':'#2a2150'); }
+      R(g,ox+17,18+b,5,5,'#fff'); R(g,ox+27,18+b,5,5,'#fff'); R(g,ox+19,20+b,2,3,O); R(g,ox+29,20+b,2,3,O);
+      for(let i=0;i<5;i++) R(g,ox+8+i*8,44-(i%2)*3,4,4,'#3b2f6b');
+    } else if(kind==='fear'){
+      R(g,ox+13,17+b,22,26,O); R(g,ox+15,19+b,18,22,hurt?'#8a90a8':'#4a4f63'); R(g,ox+14,6+b,20,13,O); R(g,ox+16,8+b,16,9,'#6a7088');
+      R(g,ox+22,2+b,4,7,'#b02a2a'); R(g,ox+18,12+b,12,3,O); R(g,ox+19,12+b,3,2,'#ff4040'); R(g,ox+26,12+b,3,2,'#ff4040');
+      R(g,ox+4,20+b,8,16,'#7a2a2a'); R(g,ox+38,6+b,3,32,'#dfe6f0'); R(g,ox+35,22+b,9,3,'#c9a23a'); R(g,ox+15,42,7,5,O); R(g,ox+27,42,7,5,O);
+    } else {
+      const cols=['#e04fb0','#3fd0e0','#f0d040','#8a5cf0'];
+      let s=f*7+3; const rn=()=>((s=(s*16807)%2147483647)/2147483647);
+      for(let i=0;i<26;i++){ R(g,ox+6+(rn()*32|0),6+b+(rn()*34|0),6+(rn()*8|0),5+(rn()*8|0),hurt?'#fff':cols[i%4]); }
+      R(g,ox+14,16+b,20,18,'#1a1030');
+      [[17,20],[26,20],[21,27]].forEach(([x,y])=>{R(g,ox+x,y+b,5,5,'#fff');R(g,ox+x+2,y+2+b,2,2,O);});
+    }
+  }
+  const sheetCache={};
+  function whiteOf(c){ const w=document.createElement('canvas'); w.width=c.width; w.height=c.height; const g=w.getContext('2d'); g.drawImage(c,0,0); g.globalCompositeOperation='source-in'; g.fillStyle='#fff'; g.fillRect(0,0,w.width,w.height); return w; }
+  function getSheet(key,pal){
+    if(sheetCache[key]) return sheetCache[key];
+    const e={img:makeSheet(pal),dirs:true}; e.white=whiteOf(e.img); sheetCache[key]=e;
+    const src=CHARACTER_ASSETS[key]&&CHARACTER_ASSETS[key].src;
+    if(src){ const im=new Image(); im.onload=()=>{e.img=im; e.dirs=false; e.white=whiteOf(im);}; im.onerror=()=>{}; im.src=src; }
+    return e;
+  }
+  function getBossSheet(kind){
+    if(sheetCache['b'+kind]) return sheetCache['b'+kind];
+    const c=document.createElement('canvas'); c.width=48*4; c.height=48; const g=c.getContext('2d');
+    for(let f=0;f<4;f++) drawBossFrame(g,kind,f,f*48);
+    return (sheetCache['b'+kind]={img:c,white:whiteOf(c)});
+  }
+
+  /* ---------- SpriteAnimator ---------- */
+  class SpriteAnimator{
+    constructor(sheet,fw,fh,anims){ this.sheet=sheet; this.fw=fw; this.fh=fh; this.anims=anims; this.name='idle'; this.frame=0; this.elapsed=0; this.done=false; }
+    play(name,force){ if(this.name===name && !force) return; this.name=name; this.frame=0; this.elapsed=0; this.done=false; }
+    update(dt){
+      const a=this.anims[this.name]; if(!a||this.done) return;
+      this.elapsed+=dt; const step=1/a.fps;
+      while(this.elapsed>=step){ this.elapsed-=step; this.frame++; if(this.frame>=a.n){ if(a.loop) this.frame=0; else { this.frame=a.n-1; this.done=true; break; } } }
+    }
+    draw(g,x,y,scale,flip,white,alpha,dir){
+      const a=this.anims[this.name]; if(!a) return;
+      g.save(); g.imageSmoothingEnabled=false; if(alpha!=null) g.globalAlpha=alpha;
+      g.translate(Math.round(x),Math.round(y)); if(flip) g.scale(-1,1);
+      g.drawImage(white?this.sheet.white:this.sheet.img,this.frame*this.fw,(a.row+(this.sheet.dirs?(dir||0)*7:0))*this.fh,this.fw,this.fh,-this.fw*scale/2,-this.fh*scale,this.fw*scale,this.fh*scale);
+      g.restore();
+    }
+  }
+  const BOSS_ANIMS={idle:{row:0,n:2,fps:3,loop:true},hurt:{row:0,n:1,fps:4,loop:false,off:2},defeat:{row:0,n:1,fps:4,loop:false,off:3}};
+  function charAnimator(key){ const c=CHARACTER_ASSETS[key]||CHARACTER_ASSETS.female; return new SpriteAnimator(getSheet(key,c.pal),24,32,ANIMS); }
+
+  /* ---------- world helpers ---------- */
+  const SCALE=3;
+  function rng(seed){ let s=seed; return ()=>((s=(s*16807)%2147483647)-1)/2147483646; }
+  const BOSS_KIND={l1:'forgetting',l2:'doubt',l3:'fear',l4:'noise'};
+  const THEME_X={
+    l1:{g:['#5c7a3a','#52703a'],path:'#a47a48',tint:null,sun:'#ffe9a0',cloud:'#f4f0e6'},
+    l2:{g:['#6f9a4a','#659044'],path:'#c9a36a',tint:'rgba(255,190,120,0.10)',sun:'#ffd9a0',cloud:'#fff4e8'},
+    l3:{g:['#4f8a5a','#468053'],path:'#b0966a',tint:null,sun:'#fff4c0',cloud:'#ffffff'},
+    l4:{g:['#2a2048','#241b40'],path:'#4a3f7a',tint:'rgba(20,10,60,0.28)',sun:'#cbbcff',cloud:'#4a4070'}
+  };
+  const patternCache={};
+  function groundPattern(lk){
+    if(patternCache[lk]) return patternCache[lk];
+    const t=document.createElement('canvas'); t.width=t.height=32; const g=t.getContext('2d'), c=THEME_X[lk].g, r=rng(11);
+    R(g,0,0,32,32,c[0]); for(let i=0;i<22;i++) R(g,(r()*16|0)*2,(r()*16|0)*2,2,2,c[1]);
+    return (patternCache[lk]=ctx.createPattern(t,'repeat'));
+  }
+
+  function buildWorld(levelKey){
+    const wps=levelWaypointSteps(levelKey), n=Math.max(1,wps.length), sp=300, H=900, arenaW=760;
+    const width=360+n*sp+arenaW, arenaX0=width-arenaW;
+    const pathY=x=>H/2+Math.sin(x/430)*230;
+    const waypoints=wps.map((s,i)=>{ const x=260+i*sp; return {step:s,x,y:pathY(x)+(i%2?75:-75),radius:24,kindVisual:s.kind==='custom'?'object':'npc',variant:i%4}; });
+    const titleStep=STEPS.find(s=>s.id===mainTitleIdByLevel[levelKey]);
+    const BL=BIBLE[levelKey], labels=BL.map(b=>b.label);
+    const checkpoints=labels.map((label,i)=>{ const x=300+(i+0.5)*((arenaX0-300)/labels.length); return {label,id:BL[i].id,x,y:pathY(x)-10,r:95,kind:LEVEL_THEME[levelKey].kind}; });
+    const bs=STEPS.find(s=>s.id===levelKey+'-boss'); let cfg={name:'THE BOSS',powerups:[{name:'Strength'}]};
+    if(bs){ bs.renderFn(); if(LAST_BOSS_CFG) cfg=LAST_BOSS_CFG; }
+    const boss=new Boss({kind:BOSS_KIND[levelKey],name:cfg.name,cfg,x:width-250,y:H/2});
+    const arena={x0:arenaX0+20,x1:width-30,y0:H/2-300,y1:H/2+300};
+    const r=rng(levelKey.charCodeAt(1)*97), decor=[], T=LEVEL_THEME[levelKey].kind;
+    for(let i=0;i<150;i++){
+      const x=40+r()*(width-80), y=40+r()*(H-80), v=r();
+      if(Math.abs(y-pathY(x))<62) continue;
+      if(Math.hypot(x-boss.x,y-boss.y)<190 && x>arenaX0) continue;
+      let type='tuft';
+      if(T==='wilderness') type=v<.4?'tree':v<.6?'rock':'tuft';
+      else if(T==='home') type=v<.1?'house':v<.4?'flower':v<.65?'tree':'tuft';
+      else if(T==='road') type=v<.35?'tree':v<.5?'hill':v<.58?'smallcross':'tuft';
+      else type=v<.4?'glowtree':v<.7?'orb':'tuft';
+      decor.push({type,x,y,s:.8+r()*.5,ph:r()*6});
+    }
+    if(T==='wilderness') decor.push({type:'fire',x:150,y:pathY(150)+60,s:1,ph:0});
+    if(T==='home') decor.push({type:'fountain',x:420,y:pathY(420)+110,s:1,ph:0});
+    const clouds=[]; for(let i=0;i<7;i++) clouds.push({x:r()*1400,y:14+r()*150,s:.8+r()*1.1,sp:10+r()*14});
+    return {levelKey,width,height:H,pathY,waypoints,checkpoints,boss,arena,decor,clouds,theme:LEVEL_THEME[levelKey],tx:THEME_X[levelKey],groundY:H/2};
+  }
+
+  /* ---------- Boss / Player ---------- */
+  class Boss{
+    constructor(c){ Object.assign(this,c); this.hp=this.maxHealth=({forgetting:60,doubt:80,fear:100,noise:120})[c.kind]||100; this.state='idle'; this.flash=0; this.alpha=1; this.t=0; this.r=36; this.scale=3.4;
+      this.anim=new SpriteAnimator(getBossSheet(c.kind),48,48,{idle:{row:0,n:2,fps:3,loop:true}}); this.atk=3; this.warn=0; this.hurtT=0; }
+    hit(dmg,dir,world){
+      if(this.state==='stagger'||this.state==='fade'||this.state==='dead') return;
+      this.hp=Math.max(0,this.hp-dmg); this.flash=.12; this.hurtT=.25;
+      this.x=clamp(this.x+dir*16,world.arena.x0+40,world.arena.x1-40);
+      burst(this.x,this.y-60,10,'#fff'); burst(this.x,this.y-60,6,'#e3a94d');
+      EXPLORE.floats.push({x:this.x,y:this.y-130,t:0,txt:'-'+dmg}); shake(7); S('hit');
+      updateBossHud();
+      if(this.hp<=0){ this.state='stagger'; this.t=0; shake(14); S('boss'); }
+    }
+    update(dt,player,world){
+      this.anim.update(dt); this.flash=Math.max(0,this.flash-dt); this.hurtT=Math.max(0,this.hurtT-dt); this.t+=dt;
+      if(this.state==='stagger'){ this.x+=Math.sin(this.t*40)*1.2; if(this.t>.9){ this.state='fade'; this.t=0; } }
+      else if(this.state==='fade'){ this.alpha=Math.max(0,1-this.t/1.3); if(Math.random()<.6) burst(this.x+(Math.random()-.5)*60,this.y-Math.random()*100,1,'#c9b8ff'); if(this.t>1.3){ this.state='dead'; EXPLORE.flash=1; shake(12); onBossDefeated(); } }
+      else if(this.state==='idle' && EXPLORE.mode==='arena'){
+        const dx=player.x-this.x; if(Math.abs(dx)>150) this.x+=Math.sign(dx)*30*dt;
+        this.atk-=dt; if(this.atk<=0 && this.warn<=0){ this.warn=.9; this.atk=3.6; }
+        if(this.warn>0){ this.warn-=dt; if(this.warn<=0){ shake(9); EXPLORE.rings.push({x:this.x,y:this.y,t:0}); sfx(90,.25,'square',.06); } }
+      }
+    }
+  }
+  class Player{
+    constructor(){ this.x=120; this.y=450; this.facing=1; this.cool=0; this.combo=0; this.hitDone=true; this.lock=0; this.dir=0; this.stepT=0; this.anim=charAnimator('female'); this.char='female'; }
+    setChar(key){ this.char=key; this.anim=charAnimator(key); this.anim.play('idle'); }
+    attacking(){ return this.anim.name.indexOf('attack')===0 && !this.anim.done; }
+    update(dt,vec,world,obst,paused,run){
+      this.cool=Math.max(0,this.cool-dt); this.lock=Math.max(0,this.lock-dt);
+      const att=this.attacking(), moving=!paused && !att && this.lock<=0 && (Math.abs(vec.x)>.05||Math.abs(vec.y)>.05);
+      if(moving){
+        const sp=run?230:150; this.x+=vec.x*sp*dt; this.y+=vec.y*sp*dt;
+        if(vec.x<-.1) this.facing=-1; else if(vec.x>.1) this.facing=1;
+        this.dir=Math.abs(vec.y)>Math.abs(vec.x)+.05?(vec.y>0?1:2):0; this.stepT-=dt;
+        if(this.stepT<=0){ this.stepT=run?.2:.3; S('step'); EXPLORE.parts.push({x:this.x-this.facing*4,y:this.y-2,vx:-vec.x*20+(Math.random()-.5)*20,vy:-18-Math.random()*14,t:0,life:.4,c:'#c9b48a',s:3}); }
+        this.anim.play(run?'run':'walk');
+      } else if(!att){
+        if(this.anim.name==='victory') {} else if((this.anim.name==='interact'||this.anim.name==='hurt') && !this.anim.done) {} else this.anim.play('idle');
+      }
+      this.x=clamp(this.x,30,world.width-30); this.y=clamp(this.y,70,world.height-30);
+      obst.forEach(o=>{ const dx=this.x-o.x, dy=this.y-o.y, d=Math.hypot(dx,dy), m=(o.radius||20)+14; if(d<m&&d>.001){ this.x+=dx/d*(m-d); this.y+=dy/d*(m-d); } });
+      if(EXPLORE.mode==='arena'){ const a=world.arena; this.x=clamp(this.x,a.x0,a.x1); this.y=clamp(this.y,a.y0,a.y1); }
+      this.anim.update(dt);
+      if(att && !this.hitDone && this.anim.frame>=2){ this.hitDone=true; doAttackHit(); }
+    }
+  }
+
+  /* ---------- state + dom refs ---------- */
+  const exRoot=document.getElementById('explore-root'), canvas=document.getElementById('game-canvas'), ctx=canvas.getContext('2d');
+  const miniCanvas=document.getElementById('minimap'), miniCtx=miniCanvas.getContext('2d'), MINI_W=110, MINI_H=70;
+  const $=id=>document.getElementById(id);
+  const exLevelLabel=$('ex-level-label'), exXpChip=$('ex-xp-chip'), exQuestToggle=$('ex-quest-toggle'), exQuestPanel=$('ex-quest-panel'),
+    exJournalBtn=$('ex-journal-btn'), exPrompt=$('ex-prompt'), exToast=$('ex-toast'), exCpBanner=$('ex-checkpoint-banner'),
+    exCpTitle=$('ex-cp-title'), exCpSub=$('ex-cp-sub'), exCpContinue=$('ex-cp-continue'), exCinematic=$('ex-cinematic'),
+    exCineLine1=$('ex-cine-line1'), exCineLine2=$('ex-cine-line2'), exJoystick=$('ex-joystick'), exJoystickKnob=$('ex-joystick-knob'),
+    exInteractBtn=$('ex-interact-btn'), exAttackBtn=$('ex-attack-btn'), exRunBtn=$('ex-run-btn'), exBossHud=$('ex-boss-hud'),
+    exBossName=$('ex-boss-name'), exBossBarFill=$('ex-boss-bar-fill'), exHelp=$('ex-help'), exSelect=$('ex-charselect');
+
+  const EXPLORE={ world:null, lastLevelKey:null, player:new Player(), camX:0, camY:0, mode:'walk', dialogueOpenForStepId:null,
+    keys:{}, joyVec:{x:0,y:0}, bossCleared:{}, rafStarted:false, pendingInteract:null, shake:0, flash:0, runToggle:false,
+    cineTimeouts:[], pendingCineFinish:null, parts:[], floats:[], rings:[], slashes:[], arrows:[], ui:null };
+
+  function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
+  function dist(a,b){ return Math.hypot(a.x-b.x,a.y-b.y); }
+  function resizeCanvas(){ canvas.width=window.innerWidth; canvas.height=window.innerHeight; }
+  window.addEventListener('resize',resizeCanvas);
+  window.addEventListener('orientationchange',()=>setTimeout(resizeCanvas,200));
+  function shake(m){ EXPLORE.shake=Math.max(EXPLORE.shake,m); }
+  function burst(x,y,n,c){ for(let i=0;i<n;i++) EXPLORE.parts.push({x,y,vx:(Math.random()-.5)*160,vy:-Math.random()*120-20,t:0,life:.5+Math.random()*.5,c,s:3}); }
+  let AC=null;
+  function sfx(f,d,type,v,delay,to){ if(STATE.data&&STATE.data.mute) return; try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume(); const t0=AC.currentTime+(delay||0), o=AC.createOscillator(), g=AC.createGain(); o.type=type||'square'; o.frequency.setValueAtTime(f,t0); if(to) o.frequency.exponentialRampToValueAtTime(to,t0+d); g.gain.setValueAtTime(v||.04,t0); o.connect(g); g.connect(AC.destination); o.start(t0); g.gain.exponentialRampToValueAtTime(.0001,t0+d); o.stop(t0+d+.02); }catch(e){} }
+  const SND={sword:[[500,.12,'sawtooth',.04,0,160]],bow:[[260,.1,'triangle',.05,0,520],[700,.05,'square',.02,.08,300]],impact:[[140,.1,'square',.05,0,60]],hit:[[220,.14,'sawtooth',.06,0,70]],boss:[[90,.7,'sawtooth',.07,0,30],[300,.5,'triangle',.05,.1,60]],step:[[90,.04,'triangle',.02,0,60]],check:[[520,.15,'triangle',.05],[780,.25,'triangle',.05,.12]],talk:[[400,.1,'sine',.05],[560,.14,'sine',.05,.09]],item:[[880,.08,'square',.03],[1320,.12,'square',.03,.07]],inv:[[300,.06,'triangle',.04,0,450]],equip:[[200,.05,'square',.04],[420,.08,'square',.04,.05]],lesson:[[523,.15,'triangle',.05],[659,.15,'triangle',.05,.13],[784,.3,'triangle',.05,.26]],xp:[[990,.07,'square',.025],[1480,.1,'square',.025,.06]],click:[[600,.04,'square',.03]],victory:[[523,.2,'triangle',.06],[659,.2,'triangle',.06,.18],[784,.2,'triangle',.06,.36],[1046,.5,'triangle',.06,.54]],level:[[392,.15,'triangle',.05],[587,.15,'triangle',.05,.14],[880,.4,'triangle',.05,.28]]};
+  function S(n){ (SND[n]||[]).forEach(a=>sfx.apply(null,a)); }
+  document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('button'); if(b&&!b.classList.contains('ex-attack-btn')&&!b.classList.contains('ex-interact-btn')) S('click'); },true);
+  function toast(msg){ exToast.textContent=msg; exToast.classList.add('show'); clearTimeout(EXPLORE._tt); EXPLORE._tt=setTimeout(()=>exToast.classList.remove('show'),1800); }
+  function isCleared(lk){ const bi=STEPS.findIndex(s=>s.id===lk+'-boss'); return !!EXPLORE.bossCleared[lk] || !!(STATE.data.bossDown&&STATE.data.bossDown[lk]) || (bi>=0 && bi<STATE.idx); }
+  function cpActive(w,cp){ const c=STATE.data.checkpoints&&STATE.data.checkpoints[w.levelKey]; return !!(c&&c[cp.label]); }
+  function paused(){ return !!EXPLORE.dialogueOpenForStepId || !!EXPLORE.ui || ['checkpoint','cinematic','select','encounter','victory'].includes(EXPLORE.mode); }
+
+  /* ---------- inventory, Bible conversations, lessons ---------- */
+  const PS=2.5;
+  const pal=(h,t,r)=>({hair:h,skin:'#e8b88a',tunic:t,trim:r,boots:'#3a2a1a'});
+  const BIBLE={
+    l1:[
+      {id:'abraham',label:'The Call of Abraham',who:'Abraham',title:'The Call of Abraham',pal:pal('#c9c2b0','#8a6a3a','#e3a94d'),
+       lines:[['n','God told me to leave my home and go to a land He would show me. I did not know where the road would end.'],['p','What should I remember when I feel lost?'],['n','That faith means walking with God before the whole path is clear. He keeps His promises.']],
+       lesson:'Trust God even when the path is unclear.',ref:'Genesis 12:1\u20134; Hebrews 11:8',reflect:'Where is God asking you to take a step without seeing the whole path?'},
+      {id:'moses',label:'The Faith of Moses',who:'Moses',title:'The Faith of Moses',pal:pal('#9a9a9a','#7a5a8a','#d9d2bd'),
+       lines:[['n','I led God\u2019s people out of Egypt, yet they often forgot His help the moment trouble came.'],['p','How did you keep going?'],['n','I remembered what God had already done. His faithfulness gave me courage for the next step.']],
+       lesson:'Remembering God\u2019s faithfulness gives courage for what comes next.',ref:'Exodus 14:13\u201314; Deuteronomy 8:2',reflect:'What has God already carried you through?'}],
+    l2:[
+      {id:'david',label:'The Shepherd\u2019s Trust',who:'David',title:'The Shepherd\u2019s Trust',pal:pal('#8a4a1d','#a8452f','#e3a94d'),
+       lines:[['n','Before I was a king, I was a shepherd. I knew someone must watch over the sheep, and God watched over me.'],['p','What about when God feels far away?'],['n','Even in the darkest valley, I wrote that He was with me. His presence does not depend on what I feel.']],
+       lesson:'God the Father is present with us even in our darkest valleys.',ref:'Psalm 23:1\u20134',reflect:'When have you sensed God close to you in a hard season?'},
+      {id:'son',label:'The Father\u2019s Welcome',who:'The Returning Son',title:'The Father\u2019s Welcome',pal:pal('#4a2f1a','#6a7a4a','#c9a36a'),
+       lines:[['n','I took my inheritance, wasted it, and walked home expecting to be treated like a servant.'],['p','What did your father do?'],['n','He ran to meet me and welcomed me home before I finished my speech. I was loved before I earned anything.']],
+       lesson:'The Father welcomes us home with mercy and forgiveness.',ref:'Luke 15:11\u201324',reflect:'What keeps you from returning to the Father?'}],
+    l3:[
+      {id:'zacchaeus',label:'Welcomed by Christ',who:'Zacchaeus',title:'Welcomed by Christ',pal:pal('#3a2a1a','#3f7d4a','#e3a94d'),
+       lines:[['n','Everyone saw a tax collector. Jesus saw me in a tree and said He would stay at my house today.'],['p','What changed for you?'],['n','Being welcomed changed my heart. I wanted to make things right and give to the poor.']],
+       lesson:'Meeting Christ\u2019s welcome leads us to change how we live.',ref:'Luke 19:1\u201310',reflect:'How can you welcome others the way Christ welcomed you?'},
+      {id:'peter',label:'Walking With Christ',who:'Peter',title:'Walking With Christ',pal:pal('#6a6a6a','#3b5ba8','#d9d2bd'),
+       lines:[['n','I stepped out of the boat because Jesus called me. Then I looked at the waves and began to sink.'],['p','What did Jesus do?'],['n','He caught me at once. Following Him means keeping my eyes on Him, and He holds me when I fail.']],
+       lesson:'Following Christ means keeping our eyes on Him, even in fear.',ref:'Matthew 14:28\u201331',reflect:'What fear makes it hard to speak or act on your faith?'}],
+    l4:[
+      {id:'peter2',label:'The Power of the Holy Spirit',who:'Peter',title:'The Power of the Holy Spirit',pal:pal('#6a6a6a','#c9503a','#ffd27a'),
+       lines:[['n','I once hid behind a locked door in fear. Then the Holy Spirit came at Pentecost, and I spoke boldly.'],['p','How do I recognize the Spirit\u2019s guidance?'],['n','Pray, listen, and stay close to the community. The Spirit gives courage, and He often speaks in the quiet.']],
+       lesson:'The Holy Spirit gives courage and guidance to those who pray and listen.',ref:'Acts 2:1\u20134, 14',reflect:'What noise in your life makes it hard to listen to God?'},
+      {id:'stephen',label:'Full of the Spirit',who:'Stephen',title:'Full of the Spirit',pal:pal('#2a1f1a','#8a7aff','#fff4c0'),
+       lines:[['n','I served the poor in the early Church, and the Spirit gave me wisdom and peace when I was challenged.'],['p','What does a Spirit-filled life look like?'],['n','Service, courage, and love, even for those who oppose us. The Spirit shapes how we live.']],
+       lesson:'A life led by the Spirit shows itself in service, courage, and love.',ref:'Acts 6:3\u201310; 7:55\u201360',reflect:'How can you serve your community this week?'}]
+  };
+  const BIBLE_BY_ID={}; Object.keys(BIBLE).forEach(k=>BIBLE[k].forEach(b=>BIBLE_BY_ID[b.id]=b));
+  function INV(){ const d=STATE.data; return d.inv=d.inv||{weapon:'sword',arrows:12,owned:['sword','bow']}; }
+  function lessons(){ return STATE.data.lessons=STATE.data.lessons||{}; }
+  function cpDone(cp){ return !!lessons()[cp.id]; }
+  function gainXp(n){ STATE.xp+=n; save(); updateHud(currentStep()); S('xp'); const p=EXPLORE.player; EXPLORE.floats.push({x:p.x,y:p.y-90,t:0,txt:'+'+n+' XP'}); }
+  function refreshAtk(){ const I=INV(); exAttackBtn.innerHTML=(I.weapon==='bow'?'\ud83c\udff9':I.weapon==='sword'?'&#9876;':'\u270a')+'<small>'+(I.weapon==='bow'?'\u00d7'+I.arrows:'ATTACK')+'</small>'; }
+  function sndLabel(){ $('ex-snd-btn').textContent=STATE.data.mute?'\ud83d\udd07 Sound Off':'\ud83d\udd0a Sound On'; }
+  const ov=$('ex-ov');
+  function openOv(html){ ov.innerHTML=html; ov.className='ex-ov show'; }
+  function closeOv(){ ov.className='ex-ov'; ov.innerHTML=''; EXPLORE.ui=null; EXPLORE.chat=null; }
+  function npcAnim(b){ if(!b.an) b.an=new SpriteAnimator({img:makeSheet(b.pal),white:null},24,32,ANIMS); return b.an; }
+  function openChat(cp){ const b=BIBLE_BY_ID[cp.id]; EXPLORE.ui='dlg'; EXPLORE.chat={b,i:0}; S('talk'); chatStep(); }
+  function chatStep(){
+    const c=EXPLORE.chat, b=c.b, L=b.lines[c.i], you=L[0]==='p';
+    openOv('<div class="ex-card"><div class="ex-who"><canvas id="ex-pt" width="72" height="96"></canvas><div><div class="ex-role">BIBLE CHARACTER</div><div class="ex-name">'+esc(b.who)+'</div></div></div><div class="ex-line'+(you?' you':'')+'"><b>'+(you?'PLAYER':esc(b.who).toUpperCase())+':</b><br>\u201c'+esc(L[1])+'\u201d</div><button class="btn btn-primary" id="ex-next" type="button">'+(c.i<b.lines.length-1?'Continue':'Receive Lesson')+'</button></div>');
+    const g=$('ex-pt').getContext('2d'); npcAnim(b).draw(g,36,92,2.8,false); $('ex-next').onclick=chatNext;
+  }
+  function chatNext(){ const c=EXPLORE.chat; if(!c) return; if(c.i<c.b.lines.length-1){ c.i++; chatStep(); } else finishChat(); }
+  function finishChat(){
+    const b=EXPLORE.chat.b, L=lessons(), fresh=!L[b.id]; EXPLORE.chat=null;
+    if(fresh){ L[b.id]=1; INV().arrows+=4; gainXp(50); S('lesson'); save(); refreshAtk(); setTimeout(()=>{ S('item'); toast('Item collected: Arrows x4'); },700); }
+    showLesson(b.id,fresh,false);
+  }
+  function showLesson(id,fresh,fromInv){
+    const b=BIBLE_BY_ID[id]; EXPLORE.ui='inv';
+    openOv('<div class="ex-card"><div class="ex-role">'+(fresh?'LESSON UNLOCKED \u00b7 +50 XP':'\ud83d\udcdc LESSON')+'</div><div class="ex-name">'+esc(b.title)+'</div><div class="ex-sub">'+esc(b.who)+'</div><div class="ex-sec">LESSON</div><p>'+esc(b.lesson)+'</p><div class="ex-sec">BIBLE CONNECTION</div><p>'+esc(b.ref)+'</p><div class="ex-sec">REFLECTION</div><p><i>'+esc(b.reflect)+'</i></p><br><button class="btn btn-primary" id="ex-x" type="button">'+(fromInv?'Back':'Continue Journey')+'</button></div>');
+    $('ex-x').onclick=()=>{ if(fromInv) openInv(null,1); else closeOv(); };
+  }
+  function openInv(sel,keep){
+    const I=INV(), L=lessons(); EXPLORE.ui='inv'; if(!keep) S('inv'); sel=sel||I.weapon||'sword';
+    const W=[['sword','\u2694','Sword','Swing for 20 damage.'],['bow','\ud83c\udff9','Bow','Fire arrows for 15 damage. Uses 1 arrow per shot.']], cur=W.find(w=>w[0]===sel);
+    let h='<div class="ex-card"><div class="ex-head"><div class="ex-name">INVENTORY</div><button class="ex-chip" id="ex-xclose" type="button">\u2715</button></div><div class="ex-sec">WEAPONS</div><div class="ex-grid">';
+    W.forEach(w=>{ h+='<button type="button" class="ex-item'+(sel===w[0]?' sel':'')+(I.weapon===w[0]?' eq':'')+'" data-w="'+w[0]+'"><span class="ic">'+w[1]+'</span>'+w[2]+(I.weapon===w[0]?'<em>\u2713 EQUIPPED</em>':'')+'</button>'; });
+    h+='<div class="ex-item arr"><span class="ic">\u27b3</span>Arrows<em>x'+I.arrows+'</em></div></div>';
+    h+='<div class="ex-detail"><span>'+cur[3]+'</span><button class="btn btn-primary" id="ex-eq" type="button">'+(I.weapon===sel?'Unequip':'Equip')+'</button></div><div class="ex-sec">LESSONS</div><div class="ex-grid">';
+    const ids=Object.keys(L).filter(id=>BIBLE_BY_ID[id]);
+    if(ids.length) ids.forEach(id=>{ h+='<button type="button" class="ex-item" data-l="'+id+'"><span class="ic">\ud83d\udcdc</span>'+esc(BIBLE_BY_ID[id].title)+'</button>'; }); else h+='<div class="ex-empty">Meet Bible characters at checkpoints to collect lessons.</div>';
+    openOv(h+'</div></div>');
+    ov.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>openInv(b.dataset.w,1));
+    ov.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>showLesson(b.dataset.l,false,true));
+    $('ex-eq').onclick=()=>{ I.weapon=I.weapon===sel?null:sel; S('equip'); save(); refreshAtk(); openInv(sel,1); };
+    $('ex-xclose').onclick=closeOv;
+  }
+  function toggleInv(){
+    if(EXPLORE.ui==='inv'){ closeOv(); return; }
+    if(EXPLORE.ui||EXPLORE.dialogueOpenForStepId||['select','cinematic','encounter','victory','checkpoint'].includes(EXPLORE.mode)) return;
+    openInv();
+  }
+
+  /* ---------- level entry / dialogue bridging ---------- */
+  function enterLevelWorld(levelKey){
+    EXPLORE.world=buildWorld(levelKey); EXPLORE.lastLevelKey=levelKey; resizeCanvas();
+    const w=EXPLORE.world, step=currentStep(), wp=w.waypoints.find(m=>m.step.id===step.id);
+    let sx=120; if(isBossStep(step)) sx=w.arena.x0-260; else if(wp) sx=Math.max(120,wp.x-130);
+    EXPLORE.player.x=sx; EXPLORE.player.y=w.pathY(sx);
+    EXPLORE.camX=sx-canvas.width/2; EXPLORE.camY=EXPLORE.player.y-canvas.height/2;
+    EXPLORE.mode='walk'; EXPLORE.dialogueOpenForStepId=null;
+    if(isCleared(levelKey)){ w.boss.state='dead'; }
+    exRoot.classList.add('active'); startGameLoopIfNeeded();
+  }
+  function updateHud(step){
+    exLevelLabel.textContent=EXPLORE.world?EXPLORE.world.theme.name:(step.level||'');
+    refreshAtk(); sndLabel(); exXpChip.textContent='\u2726 '+STATE.xp.toLocaleString()+' XP';
+    if(exQuestPanel.classList.contains('show')) exQuestPanel.innerHTML=renderQuestPanel(step.level);
+  }
+  function renderQuestPanel(levelKey){
+    const w=EXPLORE.world; let html='<div class="qtitle">QUEST</div>';
+    const row=(d,t)=>'<div class="ex-quest-item'+(d?' done':'')+'">'+(d?'\u2611':'\u2610')+' '+esc(t)+'</div>';
+    if(w) w.checkpoints.forEach(cp=>{ html+=row(cpDone(cp),'Meet '+BIBLE_BY_ID[cp.id].who+' · '+cp.label); });
+    levelWaypointSteps(levelKey).forEach(s=>{ html+=row(STEPS.findIndex(x=>x.id===s.id)<STATE.idx,waypointLabel(s)); });
+    const nm=w?w.boss.name:'the Boss', cl=isCleared(levelKey);
+    html+=row(cl,'Face '+nm)+row(cl,'Overcome '+nm);
+    if(cl) html+='<div class="ex-quest-item" style="color:var(--gold)">NEW QUEST: Continue the Journey</div>';
+    return html;
+  }
+  function openDialogueFor(id){ EXPLORE.dialogueOpenForStepId=id; paintDialoguePanel(); }
+  function paintDialoguePanel(){ const step=currentStep(); if(EXPLORE.dialogueOpenForStepId!==step.id){ app.innerHTML=''; return; } app.innerHTML='<main><div class="stage">'+computeStepBodyHtml(step)+'</div></main>'; wireGlobalActions(); wireStepActions(step); }
+  function closeDialoguePanel(){ app.innerHTML=''; EXPLORE.dialogueOpenForStepId=null; }
+  function exitExploreVisuals(){ exRoot.classList.remove('active'); exQuestPanel.classList.remove('show'); exBossHud.classList.remove('show'); }
+
+  function renderExplore(step){
+    const lk=step.level;
+    if(EXPLORE.dialogueOpenForStepId!==step.id){ app.innerHTML=''; EXPLORE.dialogueOpenForStepId=null; }
+    if(EXPLORE.lastLevelKey!==lk||!EXPLORE.world) enterLevelWorld(lk); else exRoot.classList.add('active');
+    updateHud(step);
+    if(!STATE.data.playerCharacter){ if(EXPLORE.mode!=='select') showSelect(); }
+    else if(EXPLORE.player.char!==STATE.data.playerCharacter) EXPLORE.player.setChar(STATE.data.playerCharacter);
+    if(EXPLORE.mode==='select') return;
+    if(isBossStep(step)){
+      if(isCleared(lk)){ EXPLORE.mode='walk'; openDialogueFor(step.id); return; }
+      if(EXPLORE.mode==='arena'||EXPLORE.mode==='encounter'||EXPLORE.mode==='victory') return;
+      EXPLORE.mode='walk'; closeDialoguePanel(); toast('Walk to '+EXPLORE.world.boss.name+' to face it'); return;
+    }
+    if(EXPLORE.mode!=='arena') EXPLORE.mode='walk';
+    if(EXPLORE.dialogueOpenForStepId===step.id) paintDialoguePanel(); else closeDialoguePanel();
+  }
+
+  /* ---------- character select ---------- */
+  const SEL={key:'female',cards:{}};
+  function showSelect(){
+    EXPLORE.mode='select'; SEL.key=STATE.data.playerCharacter||'female'; exSelect.classList.add('show');
+    const grid=$('cs-grid'); grid.innerHTML=''; SEL.cards={};
+    Object.keys(CHARACTER_ASSETS).forEach(k=>{
+      const c=CHARACTER_ASSETS[k], b=document.createElement('button'); b.type='button'; b.className='cs-card'; b.dataset.k=k;
+      b.innerHTML='<canvas width="96" height="112"></canvas><div class="cs-n">'+c.name+'</div><div class="cs-sel">SELECTED</div>';
+      b.addEventListener('click',()=>{ SEL.key=k; paintSel(); });
+      grid.appendChild(b); SEL.cards[k]={el:b,cv:b.querySelector('canvas'),an:charAnimator(k)};
+    });
+    paintSel();
+  }
+  function paintSel(){
+    Object.keys(SEL.cards).forEach(k=>{ const o=SEL.cards[k]; o.el.classList.toggle('on',k===SEL.key); o.an.play(k===SEL.key?'walk':'idle'); });
+    const c=CHARACTER_ASSETS[SEL.key]; $('cs-info').innerHTML='<b>'+c.name+'</b><span>'+c.type+'</span><em>\u201c'+c.desc+'\u201d</em>';
+  }
+  function tickSelect(dt){
+    Object.keys(SEL.cards).forEach(k=>{ const o=SEL.cards[k], g=o.cv.getContext('2d'); o.an.update(dt); g.clearRect(0,0,96,112); o.an.draw(g,48,104,3,false); });
+  }
+  $('cs-confirm').addEventListener('click',()=>{
+    STATE.data.playerCharacter=SEL.key; save(); EXPLORE.player.setChar(SEL.key); exSelect.classList.remove('show'); EXPLORE.mode='walk'; renderExplore(currentStep());
+  });
+  $('ex-char-btn').addEventListener('click',()=>{ if(EXPLORE.mode==='walk') showSelect(); });
+
+  /* ---------- combat ---------- */
+  function attack(){
+    const p=EXPLORE.player;
+    if(paused()||p.cool>0||p.attacking()) return;
+    if(EXPLORE.mode!=='walk'&&EXPLORE.mode!=='arena') return;
+    const I=INV(), w=I.weapon, b=EXPLORE.world.boss;
+    if(w==='bow'&&I.arrows<=0&&EXPLORE.mode==='arena'){ toast('No arrows left \u2014 equip the Sword in Inventory'); p.cool=.4; return; }
+    if(EXPLORE.mode==='arena'&&b.state==='idle') p.facing=b.x>=p.x?1:-1;
+    p.dir=0; p.cool=w==='bow'?.6:.35; p.combo=(p.combo+1)%3; p.anim.play(['attack','attack2','attack3'][p.combo],true); p.hitDone=false;
+    if(w==='sword') EXPLORE.slashes.push({t:0,x:p.x,y:p.y,f:p.facing,delay:.13});
+    S(w==='bow'?'bow':'sword');
+  }
+  function doAttackHit(){
+    const w=EXPLORE.world,p=EXPLORE.player,b=w.boss,I=INV(); shake(3);
+    if(I.weapon==='bow'){
+      let vx=p.facing,vy=0; if(b.state==='idle'){ const l=Math.hypot(b.x-p.x,b.y-p.y)||1; vx=(b.x-p.x)/l; vy=(b.y-p.y)/l; }
+      if(EXPLORE.mode==='arena'){ I.arrows=Math.max(0,I.arrows-1); save(); refreshAtk(); }
+      EXPLORE.arrows.push({x:p.x+p.facing*16,y:p.y,vx:vx*560,vy:vy*560,t:0}); return;
+    }
+    if(EXPLORE.mode!=='arena'||b.state!=='idle') return;
+    const dx=(b.x-p.x)*p.facing;
+    if(dx>-20 && dx<110+b.r && Math.abs(b.y-p.y)<70) b.hit(I.weapon==='sword'?20:5,p.facing,w);
+  }
+  function updateBossHud(){ const b=EXPLORE.world.boss; exBossName.textContent=b.name+'  '+b.hp+'/'+b.maxHealth; exBossBarFill.style.width=(100*b.hp/b.maxHealth)+'%'; }
+  function cine(l1,l2,clear){ exCinematic.classList.toggle('clear',!!clear); exCinematic.classList.add('show'); exCineLine1.textContent=l1||''; exCineLine2.textContent=l2||''; exCineLine1.classList.toggle('show',!!l1); exCineLine2.classList.toggle('show',!!l2); }
+  function later(fn,ms){ EXPLORE.cineTimeouts.push(setTimeout(fn,ms)); }
+  function clearCine(){ EXPLORE.cineTimeouts.forEach(clearTimeout); EXPLORE.cineTimeouts=[]; }
+  function startEncounter(){
+    EXPLORE.mode='encounter'; clearCine(); const w=EXPLORE.world;
+    cine('Something stands in your path...','',true); sfx(70,.6,'sawtooth',.06);
+    later(()=>cine('BOSS ENCOUNTER',w.boss.name,true),1500);
+    const go=()=>{ clearCine(); exCinematic.classList.remove('show'); EXPLORE.pendingCineFinish=null; EXPLORE.mode='arena'; exBossHud.classList.add('show'); updateBossHud(); toast('\u2694 Attack with SPACE / the sword button'); };
+    EXPLORE.pendingCineFinish=go; later(go,3200);
+  }
+  function onBossDefeated(){
+    EXPLORE.mode='victory'; const lk=EXPLORE.world.levelKey, cfg=EXPLORE.world.boss.cfg, nm=EXPLORE.world.boss.name;
+    const ach=STEPS.find(s=>s.level===lk&&s.kind==='achievement'), pw=(cfg.powerups[0]||{}).name||'Faith';
+    EXPLORE.player.anim.play('victory'); clearCine(); S('victory'); const bxp=({l1:200,l2:250,l3:300,l4:350})[lk]||200, bx=STATE.data.bossXp=STATE.data.bossXp||{}; if(!bx[lk]){ bx[lk]=1; gainXp(bxp); }
+    cine('\u2726 BOSS DEFEATED \u2726',nm+' HAS BEEN DEFEATED',true);
+    later(()=>{ cine('+'+bxp+' XP','THE PATH IS OPEN',true); S('level'); },2000); later(()=>cine('YOU OVERCAME: '+nm,'POWER-UP UNLOCKED: '+pw.toUpperCase(),true),4000);
+    later(()=>cine('+'+(ach?ach.xp:0)+' FAITH XP','Tap to CONTINUE JOURNEY',true),6000);
+    const fin=()=>{ clearCine(); exCinematic.classList.remove('show'); exBossHud.classList.remove('show'); EXPLORE.bossCleared[lk]=true; STATE.data.bossDown=STATE.data.bossDown||{}; STATE.data.bossDown[lk]=true; save(); EXPLORE.pendingCineFinish=null; EXPLORE.mode='walk'; openDialogueFor(currentStep().id); };
+    EXPLORE.pendingCineFinish=fin; later(fin,9000);
+  }
+
+  /* ---------- interaction ---------- */
+  function nearestInteractable(){
+    const w=EXPLORE.world; if(!w||EXPLORE.mode!=='walk') return null; const p=EXPLORE.player;
+    let best=null,bd=1e9;
+    const act=w.waypoints.find(m=>m.step.id===currentStep().id);
+    if(act){ const d=dist(p,act); if(d<act.radius+60){ best={marker:act,kind:'active'}; bd=d-30; } }
+    for(const cp of w.checkpoints){ const d=dist(p,cp); if(d<cp.r&&d<bd){ best={cp,kind:'checkpoint'}; bd=d; } }
+    const curI=STATE.idx;
+    w.waypoints.forEach(m=>{ if(STEPS.findIndex(s=>s.id===m.step.id)<curI){ const d=dist(p,m); if(d<m.radius+60&&d<bd){ best={marker:m,kind:'revisit'}; bd=d; } } });
+    return best;
+  }
+  function updateInteractPrompt(){
+    const f=nearestInteractable(); EXPLORE.pendingInteract=f;
+    if(f){ const lbl=f.kind==='checkpoint'?(cpDone(f.cp)?'READ LESSON':'TALK TO BIBLE CHARACTER'):(f.marker.kindVisual==='object'?'INTERACT':(f.kind==='revisit'?'REVISIT':'TALK')); exPrompt.textContent='[ E ] '+lbl; exPrompt.classList.add('show'); exInteractBtn.classList.add('pulse'); }
+    else { exPrompt.classList.remove('show'); exInteractBtn.classList.remove('pulse'); }
+  }
+  function activateCheckpoint(cp){
+    const w=EXPLORE.world, lk=w.levelKey, C=STATE.data.checkpoints=STATE.data.checkpoints||{}; C[lk]=C[lk]||{};
+    if(!C[lk][cp.label]){ C[lk][cp.label]=true; gainXp(50); save(); burst(cp.x,cp.y-60,30,'#ffd27a'); shake(4); S('check'); toast('CHECKPOINT REACHED  +50 XP'); }
+    EXPLORE.player.anim.play('interact',true);
+    if(cpDone(cp)) showLesson(cp.id,false,false), EXPLORE.ui='inv'; else openChat(cp);
+  }
+  function tryInteract(){
+    if(EXPLORE.mode!=='walk'||EXPLORE.dialogueOpenForStepId||EXPLORE.ui) return;
+    const f=nearestInteractable()||EXPLORE.pendingInteract; if(!f) return;
+    if(f.kind==='checkpoint') activateCheckpoint(f.cp);
+    else if(f.kind==='active') openDialogueFor(f.marker.step.id);
+    else { goTo(f.marker.step.id); openDialogueFor(f.marker.step.id); }
+  }
+
+  /* ---------- update ---------- */
+  function getInputVec(){
+    let x=0,y=0,k=EXPLORE.keys;
+    if(k.a||k.arrowleft)x--; if(k.d||k.arrowright)x++; if(k.w||k.arrowup)y--; if(k.s||k.arrowdown)y++;
+    if(!x&&!y){x=EXPLORE.joyVec.x;y=EXPLORE.joyVec.y;}
+    const l=Math.hypot(x,y); if(l>1){x/=l;y/=l;} return {x,y};
+  }
+  function update(dt){
+    const w=EXPLORE.world; if(!w) return;
+    if(EXPLORE.mode==='select'){ tickSelect(dt); return; }
+    const pz=paused()&&EXPLORE.mode!=='victory'&&EXPLORE.mode!=='encounter';
+    const vec=(paused())?{x:0,y:0}:getInputVec(), run=!!(EXPLORE.keys.shift||EXPLORE.runToggle);
+    const obst=[...w.waypoints,...w.checkpoints.map(c=>({x:c.x,y:c.y,radius:34}))];
+    if(w.boss.state!=='dead') obst.push({x:w.boss.x,y:w.boss.y,radius:w.boss.r});
+    w.decor.forEach(d=>{ if(d.type==='tree'||d.type==='glowtree'||d.type==='house'||d.type==='rock') obst.push({x:d.x,y:d.y,radius:d.type==='house'?30:11}); });
+    EXPLORE.player.update(dt,vec,w,obst,paused(),run);
+    const b=w.boss; if(b.state!=='dead') b.update(dt,EXPLORE.player,w);
+    let tx=EXPLORE.player.x, ty=EXPLORE.player.y;
+    if(EXPLORE.mode==='encounter'){ tx=b.x-60; ty=b.y; } else if(EXPLORE.mode==='arena'||EXPLORE.mode==='victory'){ tx=(EXPLORE.player.x+b.x)/2; ty=(EXPLORE.player.y+b.y)/2; }
+    const mx=Math.max(0,w.width-canvas.width), my=Math.max(0,w.height-canvas.height), k=Math.min(1,dt*4);
+    EXPLORE.camX+=(clamp(tx-canvas.width/2,0,mx)-EXPLORE.camX)*k; EXPLORE.camY+=(clamp(ty-canvas.height/2,0,my)-EXPLORE.camY)*k;
+    EXPLORE.shake=Math.max(0,EXPLORE.shake-dt*30); EXPLORE.flash=Math.max(0,EXPLORE.flash-dt*1.5);
+    EXPLORE.parts=EXPLORE.parts.filter(q=>{ q.t+=dt; q.x+=q.vx*dt; q.y+=q.vy*dt; q.vy+=220*dt; return q.t<q.life; });
+    EXPLORE.floats=EXPLORE.floats.filter(f=>{ f.t+=dt; f.y-=30*dt; return f.t<1; });
+    EXPLORE.rings=EXPLORE.rings.filter(r=>{ r.t+=dt; return r.t<.7; });
+    EXPLORE.slashes=EXPLORE.slashes.filter(s=>{ s.t+=dt; return s.t<s.delay+.2; });
+    EXPLORE.arrows=EXPLORE.arrows.filter(a=>{ a.t+=dt; a.x+=a.vx*dt; a.y+=a.vy*dt;
+      if(EXPLORE.mode==='arena'&&b.state==='idle'&&Math.abs(a.x-b.x)<b.r+12&&Math.abs(a.y-b.y)<b.r+10){ b.hit(15,a.vx>=0?1:-1,w); S('impact'); burst(a.x,a.y-40,6,'#ffd27a'); return false; }
+      return a.t<1.4; });
+    w.checkpoints.forEach(cp=>{ if(Math.random()<(cpDone(cp)?.2:.35)) EXPLORE.parts.push({x:cp.x+(Math.random()-.5)*40,y:cp.y-30,vx:(Math.random()-.5)*20,vy:-50,t:0,life:1,c:cpDone(cp)?'#7CFC9C':'#ffd27a',s:3}); });
+    if(EXPLORE.mode==='walk'){
+      updateInteractPrompt();
+      if(isBossStep(currentStep())&&!isCleared(w.levelKey)&&b.state==='idle'&&dist(EXPLORE.player,b)<260) startEncounter();
+      else if(!isCleared(w.levelKey)&&b.state==='idle'&&dist(EXPLORE.player,b)<150&&!EXPLORE._warned){ EXPLORE._warned=true; toast('Finish the journey before facing '+b.name); setTimeout(()=>EXPLORE._warned=false,4000); }
+    } else { exPrompt.classList.remove('show'); }
+    updateAssist(dt);
+    exAttackBtn.classList.toggle('cd',EXPLORE.player.cool>0);
+  }
+
+  /* ---------- fallback interactions: the player is never permanently blocked ---------- */
+  const exAssist=$('ex-assist'); let assistKey='';
+  function updateAssist(dt){
+    const w=EXPLORE.world, step=currentStep(); let label='';
+    EXPLORE.arenaT = EXPLORE.mode==='arena' ? (EXPLORE.arenaT||0)+dt : 0;
+    if(w && EXPLORE.mode==='walk' && !EXPLORE.ui && !EXPLORE.dialogueOpenForStepId){
+      label = (isBossStep(step) && !isCleared(w.levelKey)) ? 'Face the Boss' : 'Open This Step';
+    } else if(w && EXPLORE.mode==='arena' && EXPLORE.arenaT>20 && w.boss.state==='idle'){ label='Skip Battle'; }
+    if(label!==assistKey){ assistKey=label; exAssist.textContent=label; exAssist.classList.toggle('show',!!label); }
+  }
+  exAssist.addEventListener('click',()=>{
+    const w=EXPLORE.world, step=currentStep(); if(!w) return;
+    if(EXPLORE.mode==='arena'){ if(w.boss.state==='idle') w.boss.hit(9999,EXPLORE.player.facing,w); return; }
+    if(EXPLORE.mode!=='walk'||EXPLORE.ui||EXPLORE.dialogueOpenForStepId) return;
+    if(isBossStep(step)){ EXPLORE.player.x=w.boss.x-240; EXPLORE.player.y=w.boss.y; toast('Something stirs ahead...'); }
+    else openDialogueFor(step.id);
+  });
+
+  /* ---------- drawing ---------- */
+  const SX=x=>Math.round(x-EXPLORE.camX), SY=y=>Math.round(y-EXPLORE.camY);
+  function drawSky(w,t,world){
+    const tx=world.tx, night=world.levelKey==='l4', gust=.6+.4*Math.sin(t*.5), cw=canvas.width, ch=canvas.height;
+    // cloud shadows drifting over the ground
+    ctx.fillStyle=night?'rgba(0,0,20,.14)':'rgba(0,0,0,.09)';
+    world.clouds.forEach(c=>{ const x=((c.x+t*c.sp*(1+gust))%(cw+500))-250; ctx.fillRect(x,c.y*3+60,90*c.s,34*c.s); ctx.fillRect(x+16*c.s,c.y*3+50,60*c.s,16*c.s); });
+    // sun
+    const sx=cw-72, sy=72, pulse=1+Math.sin(t*1.6)*.06;
+    const gr=ctx.createRadialGradient(sx,sy,6,sx,sy,90*pulse); gr.addColorStop(0,night?'rgba(200,180,255,.45)':'rgba(255,230,150,.55)'); gr.addColorStop(1,'rgba(255,230,150,0)');
+    ctx.fillStyle=gr; ctx.fillRect(sx-100,sy-100,200,200);
+    ctx.fillStyle=tx.sun; for(let a=0;a<12;a++){ const ang=a*Math.PI/6+t*.15, r1=30,r2=40+(a%2)*8+Math.sin(t*3+a)*3; ctx.fillRect(Math.round(sx+Math.cos(ang)*r2)-2,Math.round(sy+Math.sin(ang)*r2)-2,4,4); ctx.fillRect(Math.round(sx+Math.cos(ang)*r1)-1,Math.round(sy+Math.sin(ang)*r1)-1,3,3); }
+    for(let dy=-18;dy<=18;dy+=3) for(let dx=-18;dx<=18;dx+=3) if(dx*dx+dy*dy<=324) ctx.fillRect(sx+dx,sy+dy,3,3);
+    // clouds (pixel)
+    ctx.fillStyle=tx.cloud; ctx.globalAlpha=night?.55:.9;
+    world.clouds.forEach(c=>{ const x=Math.round(((c.x+t*c.sp*(1+gust))%(cw+500))-250), y=Math.round(c.y), s=c.s*4;
+      ctx.fillRect(x,y+s*2,s*10,s*2); ctx.fillRect(x+s*1,y+s,s*8,s*2); ctx.fillRect(x+s*3,y,s*4,s*2); ctx.fillRect(x+s*6,y+s*0.5,s*3,s*2); });
+    ctx.globalAlpha=1;
+    // wind streaks + leaves
+    ctx.fillStyle='rgba(255,255,255,.2)';
+    for(let i=0;i<22;i++){ const sp=240+gust*260+i*6, x=((i*131+t*sp)%(cw+160))-80, y=(i*97%ch)+Math.sin(t*2+i)*8; ctx.fillRect(Math.round(x),Math.round(y),30+(i%4)*14,2); }
+    ctx.fillStyle=night?'#8a7aff':(world.levelKey==='l2'?'#e8b84a':'#9ac05a');
+    for(let i=0;i<16;i++){ const x=((i*173+t*(120+gust*160))%(cw+60))-30, y=((i*61)%ch)+Math.sin(t*3+i)*18; ctx.fillRect(Math.round(x),Math.round(y),4,3); }
+  }
+  function drawDecor(d,t,gust){
+    const x=SX(d.x), y=SY(d.y), sw=Math.sin(t*2.2+d.x*.012+d.ph)*gust*3, s=d.s;
+    ctx.fillStyle='rgba(0,0,0,.25)'; ctx.fillRect(x-10*s,y-2,20*s,5);
+    switch(d.type){
+      case 'tree': case 'glowtree': {
+        const g=d.type==='glowtree'; R(ctx,x-3*s,y-16*s,6*s,16*s,g?'#2a1f4a':'#5a3a1e');
+        R(ctx,x-14*s+sw*.4,y-34*s,28*s,14*s,g?'#3a2f7a':'#2f6a30'); R(ctx,x-10*s+sw*.7,y-46*s,20*s,14*s,g?'#5a4aa8':'#3c8a3c'); R(ctx,x-5*s+sw,y-56*s,10*s,12*s,g?'#8a7aff':'#4aa84a');
+        if(g){ ctx.globalAlpha=.4+.2*Math.sin(t*3+d.ph); R(ctx,x-18*s,y-60*s,36*s,40*s,'rgba(140,120,255,.25)'); ctx.globalAlpha=1; } break; }
+      case 'rock': R(ctx,x-9*s,y-10*s,18*s,10*s,'#6a6a72'); R(ctx,x-6*s,y-15*s,12*s,6*s,'#8a8a94'); break;
+      case 'tuft': for(let i=-1;i<=1;i++) R(ctx,x+i*4+sw*.6,y-8-Math.abs(i)*-3,2,8+(i===0?3:0),'#7aac4a'); break;
+      case 'flower': R(ctx,x,y-8,2,8,'#4a8a3a'); R(ctx,x-2+sw*.5,y-12,6,5,['#e86a8a','#f0d040','#fff'][(d.ph|0)%3]); break;
+      case 'hill': R(ctx,x-30*s,y-10*s,60*s,10*s,'#4a8a50'); R(ctx,x-20*s,y-18*s,40*s,8*s,'#5aa060'); break;
+      case 'smallcross': R(ctx,x-2,y-24,4,24,'#d9d2bd'); R(ctx,x-8,y-18,16,4,'#d9d2bd'); break;
+      case 'orb': { const oy=Math.sin(t*2+d.ph)*6; ctx.globalAlpha=.7; R(ctx,x-3+sw,y-40+oy,6,6,'#cbbcff'); R(ctx,x-8+sw,y-45+oy,16,16,'rgba(180,160,255,.25)'); ctx.globalAlpha=1; break; }
+      case 'house': R(ctx,x-28,y-34,56,34,'#9a6a44'); R(ctx,x-32,y-44,64,12,'#a83c2a'); R(ctx,x-24,y-52,48,10,'#c9503a'); R(ctx,x-6,y-20,12,20,'#4a2f1a'); R(ctx,x+12,y-26,10,10,'#ffd27a'); break;
+      case 'fountain': R(ctx,x-24,y-12,48,12,'#8a9aa8'); R(ctx,x-18,y-8,36,6,'#5aa8d8'); R(ctx,x-3,y-30,6,22,'#aab4c8'); R(ctx,x-2+Math.sin(t*6)*2,y-38,4,8,'#bfe6ff'); break;
+      case 'fire': R(ctx,x-12,y-5,24,6,'#5a3a1e'); R(ctx,x-5,y-18-Math.sin(t*14)*3,10,14,'#ff8a2a'); R(ctx,x-2,y-24-Math.sin(t*11)*3,5,12,'#ffd040'); break;
+    }
+  }
+  function drawCheckpoint(cp,w,t){
+    const x=SX(cp.x), y=SY(cp.y), on=cpActive(w,cp), dn=cpDone(cp), k=cp.kind, fl=Math.sin(t*12)*2; ctx.save(); ctx.translate(x,y); ctx.scale(1.25,1.25); ctx.translate(-x,-y);
+    const col=dn?'rgba(120,230,150,.5)':'rgba(255,225,140,'+(.35+.15*Math.sin(t*3))+')', gr=ctx.createRadialGradient(x,y-40,6,x,y-40,120); gr.addColorStop(0,col); gr.addColorStop(1,'rgba(0,0,0,0)'); ctx.fillStyle=gr; ctx.fillRect(x-130,y-170,260,260);
+    ctx.fillStyle='rgba(0,0,0,.3)'; ctx.fillRect(x-40,y-4,80,10);
+    if(k==='wilderness'){ R(ctx,x-34,y-18,68,18,'#6a6a72'); R(ctx,x-26,y-36,52,18,'#8a8a94'); R(ctx,x-18,y-46,36,10,'#a0a0aa'); const c1=on?'#ff8a2a':'#5a4a4a'; R(ctx,x-8,y-70+fl*(on?1:0),16,24,c1); if(on){R(ctx,x-4,y-82+fl,8,14,'#ffd040');} }
+    else if(k==='home'){ R(ctx,x-44,y-70,16,70,'#7a4a2a'); R(ctx,x+28,y-70,16,70,'#7a4a2a'); R(ctx,x-54,y-86,108,18,'#a83c2a'); R(ctx,x-40,y-100,80,14,'#c9503a'); R(ctx,x-26,y-60,52,60,on?'#ffd27a':'#3a2a1a'); if(on) R(ctx,x-3,y-120+fl,6,12,'#fff4c0'); }
+    else if(k==='road'){ R(ctx,x-30,y-12,60,12,'#8a8a94'); R(ctx,x-7,y-120,14,110,on?'#fff4c0':'#c9b898'); R(ctx,x-30,y-92,60,12,on?'#fff4c0':'#c9b898'); }
+    else { R(ctx,x-30,y-12,60,12,'#3a3070'); const gl=on?'#cbbcff':'#5a4aa8'; R(ctx,x-6,y-70-fl*.5,12,56,gl); R(ctx,x-14,y-50,28,16,gl); R(ctx,x-3,y-86,6,16,'#fff'); }
+    ctx.font='bold 11px "Space Mono",monospace'; ctx.textAlign='center'; const lab=cp.label.toUpperCase(), tw=ctx.measureText(lab).width+14;
+    R(ctx,x-tw/2,y+10,tw,18,'rgba(10,15,28,.85)'); ctx.fillStyle=on?'#ffd27a':'#d9d2bd'; ctx.fillText(lab,x,y+23);
+    const bb=BIBLE_BY_ID[cp.id]; ctx.fillStyle=dn?'#7CFC9C':'#ffd27a'; ctx.font='9px "Space Mono",monospace'; ctx.fillText(dn?'\u2713 LESSON COLLECTED':'TALK TO '+bb.who.toUpperCase(),x,y+40);
+    ctx.font='bold 22px sans-serif'; ctx.fillText(dn?'\u2714':'!',x,y-135+Math.sin(t*4)*5);
+    const na=npcAnim(bb); na.update(1/60); na.draw(ctx,x+62,y+6,2.2,true); ctx.restore();
+  }
+  function drawNpc(m,t){
+    const x=SX(m.x), y=SY(m.y), idx=STEPS.findIndex(s=>s.id===m.step.id), done=idx<STATE.idx, act=m.step.id===currentStep().id;
+    if(act){ ctx.fillStyle='rgba(227,169,77,.25)'; ctx.fillRect(x-24,y-6,48,10); }
+    ctx.globalAlpha=idx>STATE.idx?.45:1;
+    if(m.kindVisual==='object'){
+      const by=Math.sin(t*3+m.x)*3; R(ctx,x-14,y-22+by,28,20,'#7a4a2a'); R(ctx,x-12,y-20+by,24,16,'#e3a94d'); R(ctx,x-1,y-20+by,2,16,'#7a4a2a');
+    } else {
+      if(!m.an){ const P=NPC_PALS[m.variant]; m.an=new SpriteAnimator({img:makeSheet(P),white:null},24,32,ANIMS); }
+      m.an.update(1/60); m.an.draw(ctx,x,y,2.5,m.x>EXPLORE.player.x);
+    }
+    ctx.globalAlpha=1;
+    if(done){ ctx.fillStyle='#5fa89a'; ctx.font='bold 14px sans-serif'; ctx.textAlign='center'; ctx.fillText('\u2713',x,y-62); }
+    else if(act){ ctx.fillStyle='#e3a94d'; ctx.font='bold 16px sans-serif'; ctx.textAlign='center'; ctx.fillText('!',x,y-68+Math.sin(t*5)*3); }
+  }
+  function drawBoss(b,t){
+    if(b.state==='dead') return;
+    const x=SX(b.x), y=SY(b.y), bob=Math.sin(t*2)*3;
+    ctx.fillStyle='rgba(0,0,0,.35)'; ctx.fillRect(x-50,y-5,100,10);
+    if(b.warn>0){ const r=40+(0.9-b.warn)*110; ctx.strokeStyle='rgba(255,70,70,.8)'; ctx.lineWidth=3; ctx.strokeRect(x-r,y-r/2,r*2,r); }
+    const a=b.anim; const hurt=b.hurtT>0||b.state==='stagger', f=b.state==='fade'||b.state==='stagger'?3:(hurt?2:a.frame);
+    ctx.save(); ctx.imageSmoothingEnabled=false; ctx.globalAlpha=b.alpha; ctx.translate(x,y+bob); ctx.scale(EXPLORE.player.x<b.x?-1:1,1);
+    ctx.drawImage(b.flash>0?b.sheet().white:b.sheet().img,f*48,0,48,48,-48*b.scale/2,-48*b.scale,48*b.scale,48*b.scale); ctx.restore();
+  }
+  Boss.prototype.sheet=function(){ return getBossSheet(this.kind); };
+  function drawPlayer(){
+    const p=EXPLORE.player, x=SX(p.x), y=SY(p.y);
+    ctx.fillStyle='rgba(0,0,0,.35)'; ctx.fillRect(x-13,y-3,26,7);
+    p.anim.draw(ctx,x,y+2,PS,p.facing<0,false,null,p.dir); drawWeapon(p,x,y+2);
+  }
+  function drawWeapon(p,x,y){
+    const w=INV().weapon, cs=CHARACTER_ASSETS[p.char]; if(!w||p.anim.name==='defeat'||(w==='sword'&&cs&&cs.src)) return;
+    const u=PS, f=p.facing, att=p.attacking(), fr=p.anim.frame, D=Math.PI/180;
+    ctx.save(); ctx.translate(x+7.5*u*f,y-(w==='bow'?17:(att&&fr<2?26:14))*u); ctx.scale(f,1);
+    if(w==='sword'){
+      const ang=att?[-120,-80,0,45,70][fr]:-20;
+      if(att&&fr>=2){ ctx.globalAlpha=.45; ctx.fillStyle='#fff'; ctx.beginPath(); ctx.moveTo(0,0); ctx.arc(0,0,16*u,(-170)*D,(ang-90)*D); ctx.fill(); ctx.globalAlpha=1; }
+      ctx.rotate(ang*D); ctx.fillStyle='#dfe6f0'; ctx.fillRect(-.7*u,-15*u,1.4*u,15*u); ctx.fillStyle='#e3a94d'; ctx.fillRect(-3*u,-1.2*u,6*u,1.6*u); ctx.fillStyle='#5a3a1e'; ctx.fillRect(-.7*u,.4*u,1.4*u,3*u);
+    } else {
+      ctx.strokeStyle='#8a5a2b'; ctx.lineWidth=1.6*u; ctx.beginPath(); ctx.arc(-4*u,0,10*u,-1.1,1.1); ctx.stroke();
+      const ex=.5*u, ey=8.9*u, pull=att&&fr<3?(.5-7.5*Math.min(1,(fr+1)/3))*u:.5*u;
+      ctx.strokeStyle='#e9e2cf'; ctx.lineWidth=.6*u; ctx.beginPath(); ctx.moveTo(ex,-ey); ctx.lineTo(pull,0); ctx.lineTo(ex,ey); ctx.stroke();
+      if(att&&fr<3){ ctx.fillStyle='#d9c9a0'; ctx.fillRect(pull,-.4*u,11*u,.8*u); ctx.fillStyle='#fff'; ctx.fillRect(pull+11*u,-.8*u,1.6*u,1.6*u); }
+    }
+    ctx.restore();
+  }
+  function drawFx(t){
+    EXPLORE.arrows.forEach(a=>{ const ang=Math.atan2(a.vy,a.vx); ctx.save(); ctx.translate(SX(a.x),SY(a.y)-40); ctx.rotate(ang); ctx.fillStyle='#d9c9a0'; ctx.fillRect(-14,-1,26,2); ctx.fillStyle='#fff'; ctx.fillRect(12,-3,5,6); ctx.fillStyle='#cf6b47'; ctx.fillRect(-16,-3,5,6); ctx.restore(); });
+    EXPLORE.slashes.forEach(s=>{ const k=s.t-s.delay; if(k<0) return; const p=EXPLORE.player, a=1-k/.2; ctx.globalAlpha=a; ctx.fillStyle='#fff';
+      for(let an=-55;an<=55;an+=9){ const r=(34+k*50), rad=an*Math.PI/180, px=SX(p.x)+Math.cos(rad)*r*p.facing, py=SY(p.y)-28+Math.sin(rad)*r; ctx.fillRect(Math.round(px),Math.round(py),4,4); if(an%18===0){ ctx.fillStyle='#ffd27a'; ctx.fillRect(Math.round(px)+p.facing*5,Math.round(py),3,3); ctx.fillStyle='#fff'; } }
+      ctx.globalAlpha=1; });
+    EXPLORE.rings.forEach(r=>{ ctx.strokeStyle='rgba(255,90,90,'+(1-r.t/.7)+')'; ctx.lineWidth=4; const rr=30+r.t*360; ctx.strokeRect(SX(r.x)-rr,SY(r.y)-rr/2,rr*2,rr); });
+    EXPLORE.parts.forEach(q=>{ ctx.globalAlpha=1-q.t/q.life; R(ctx,SX(q.x),SY(q.y),q.s,q.s,q.c); }); ctx.globalAlpha=1;
+    ctx.font='bold 20px "Space Mono",monospace'; ctx.textAlign='center';
+    EXPLORE.floats.forEach(f=>{ ctx.globalAlpha=1-f.t; ctx.fillStyle='#000'; ctx.fillText(f.txt,SX(f.x)+2,SY(f.y)+2); ctx.fillStyle='#ffe36a'; ctx.fillText(f.txt,SX(f.x),SY(f.y)); ctx.fillText('\u2726',SX(f.x),SY(f.y)+18); }); ctx.globalAlpha=1;
+  }
+  function drawArenaFloor(w,t){
+    const a=w.arena, x0=SX(a.x0), x1=SX(a.x1), y0=SY(a.y0), y1=SY(a.y1);
+    ctx.fillStyle='rgba(0,0,0,.18)'; ctx.fillRect(x0,y0,x1-x0,y1-y0);
+    ctx.strokeStyle='rgba(227,169,77,.45)'; ctx.lineWidth=3; ctx.setLineDash([10,8]); ctx.strokeRect(x0,y0,x1-x0,y1-y0); ctx.setLineDash([]);
+    [[a.x0,a.y0],[a.x1,a.y0],[a.x0,a.y1],[a.x1,a.y1]].forEach(([tx,ty],i)=>{ const x=SX(tx), y=SY(ty); R(ctx,x-5,y-26,10,26,'#5a4a3a'); R(ctx,x-4,y-38-Math.sin(t*12+i)*2,8,12,'#ff8a2a'); R(ctx,x-2,y-44,4,8,'#ffd040'); const g=ctx.createRadialGradient(x,y-34,2,x,y-34,60); g.addColorStop(0,'rgba(255,170,60,.35)'); g.addColorStop(1,'rgba(0,0,0,0)'); ctx.fillStyle=g; ctx.fillRect(x-60,y-94,120,120); });
+  }
+  function drawMinimap(){
+    const w=EXPLORE.world; if(!w) return; miniCtx.clearRect(0,0,MINI_W,MINI_H);
+    const sx=MINI_W/w.width, sy=MINI_H/w.height; miniCtx.fillStyle='rgba(255,255,255,.04)'; miniCtx.fillRect(0,0,MINI_W,MINI_H);
+    miniCtx.fillStyle='rgba(200,170,110,.5)'; for(let x=0;x<w.width;x+=40) miniCtx.fillRect(x*sx,w.pathY(x)*sy,2,2);
+    w.waypoints.forEach(m=>{ const i=STEPS.findIndex(s=>s.id===m.step.id); miniCtx.fillStyle=m.step.id===currentStep().id?'#e3a94d':(i<STATE.idx?'#5fa89a':'#4a5170'); miniCtx.fillRect(m.x*sx-1,m.y*sy-1,3,3); });
+    w.checkpoints.forEach(cp=>{ const on=cpActive(w,cp); miniCtx.fillStyle=on?'#ffd27a':'rgba(255,255,255,.25)'; miniCtx.fillRect(cp.x*sx-2,cp.y*sy-2,on?5:4,on?5:4); });
+    if(w.boss.state!=='dead'){ miniCtx.fillStyle='#ff5a4a'; miniCtx.fillRect(w.boss.x*sx-3,w.boss.y*sy-3,6,6); }
+    miniCtx.fillStyle='#7CFC7C'; miniCtx.fillRect(EXPLORE.player.x*sx-2,EXPLORE.player.y*sy-2,4,4);
+  }
+  function draw(){
+    const w=EXPLORE.world; if(!w) return; const t=performance.now()/1000, gust=.6+.4*Math.sin(t*.5);
+    ctx.save(); ctx.imageSmoothingEnabled=false;
+    if(EXPLORE.mode==='select'){ ctx.fillStyle='#0a0f1c'; ctx.fillRect(0,0,canvas.width,canvas.height); ctx.restore(); return; }
+    if(EXPLORE.shake>0) ctx.translate((Math.random()-.5)*EXPLORE.shake,(Math.random()-.5)*EXPLORE.shake);
+    ctx.save(); ctx.translate(-(EXPLORE.camX%32)-32,-(EXPLORE.camY%32)-32); ctx.fillStyle=groundPattern(w.levelKey); ctx.fillRect(0,0,canvas.width+96,canvas.height+96); ctx.restore();
+    for(let x=Math.floor(EXPLORE.camX/20)*20;x<EXPLORE.camX+canvas.width+20;x+=20){ const py=w.pathY(x); R(ctx,SX(x),SY(py)-20,21,40,w.tx.path); R(ctx,SX(x),SY(py)-20,21,3,'rgba(0,0,0,.15)'); R(ctx,SX(x),SY(py)+17,21,3,'rgba(0,0,0,.15)'); }
+    drawSky(w,t,w);
+    if(EXPLORE.mode==='arena'||EXPLORE.mode==='encounter'||EXPLORE.mode==='victory'||w.boss.state!=='dead') drawArenaFloor(w,t);
+    const items=[]; const vx0=EXPLORE.camX-80, vx1=EXPLORE.camX+canvas.width+80, vy0=EXPLORE.camY-120, vy1=EXPLORE.camY+canvas.height+120;
+    const vis=o=>o.x>vx0&&o.x<vx1&&o.y>vy0&&o.y<vy1;
+    w.decor.forEach(d=>{ if(vis(d)) items.push({y:d.y,f:()=>drawDecor(d,t,gust)}); });
+    w.checkpoints.forEach(c=>{ if(vis(c)) items.push({y:c.y,f:()=>drawCheckpoint(c,w,t)}); });
+    w.waypoints.forEach(m=>{ if(vis(m)) items.push({y:m.y,f:()=>drawNpc(m,t)}); });
+    if(w.boss.state!=='dead') items.push({y:w.boss.y,f:()=>drawBoss(w.boss,t)});
+    items.push({y:EXPLORE.player.y,f:drawPlayer});
+    items.sort((a,b)=>a.y-b.y).forEach(i=>i.f());
+    drawFx(t);
+    if(w.tx.tint){ ctx.fillStyle=w.tx.tint; ctx.fillRect(0,0,canvas.width,canvas.height); }
+    ctx.restore();
+    if(EXPLORE.flash>0){ ctx.fillStyle='rgba(255,255,255,'+EXPLORE.flash+')'; ctx.fillRect(0,0,canvas.width,canvas.height); }
+    drawMinimap();
+  }
+
+  let lastTs=null;
+  function gameTick(ts){
+    if(lastTs==null) lastTs=ts; const dt=Math.min(.05,(ts-lastTs)/1000); lastTs=ts;
+    if(exRoot.classList.contains('active')){ update(dt); draw(); }
+    requestAnimationFrame(gameTick);
+  }
+  function startGameLoopIfNeeded(){ if(EXPLORE.rafStarted) return; EXPLORE.rafStarted=true; requestAnimationFrame(gameTick); }
+
+  /* ---------- input wiring ---------- */
+  miniCanvas.width=MINI_W; miniCanvas.height=MINI_H;
+  document.addEventListener('keydown',e=>{
+    const k=e.key.toLowerCase(), typing=document.activeElement&&['INPUT','TEXTAREA'].includes(document.activeElement.tagName), on=exRoot.classList.contains('active');
+    if(typing||!on) return;
+    if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright','shift'].includes(k)){ EXPLORE.keys[k]=true; e.preventDefault(); }
+    if(EXPLORE.ui==='dlg'&&(k==='e'||k===' '||k==='enter')){ e.preventDefault(); chatNext(); return; }
+    if(k==='i'||k==='escape'){ if(k==='i'||EXPLORE.ui==='inv') toggleInv(); return; }
+    if(k==='e'){ e.preventDefault(); tryInteract(); }
+    if(k===' '){ e.preventDefault(); attack(); }
+  });
+  document.addEventListener('keyup',e=>{ EXPLORE.keys[e.key.toLowerCase()]=false; });
+  window.addEventListener('blur',()=>{ EXPLORE.keys={}; });
+  (function setupJoystick(){
+    let active=false,ox=0,oy=0; const radius=40;
+    const setKnob=(dx,dy)=>{ exJoystickKnob.style.left=(27+dx)+'px'; exJoystickKnob.style.top=(27+dy)+'px'; };
+    exJoystick.addEventListener('touchstart',e=>{ active=true; const r=exJoystick.getBoundingClientRect(); ox=r.left+r.width/2; oy=r.top+r.height/2; e.preventDefault(); },{passive:false});
+    exJoystick.addEventListener('touchmove',e=>{ if(!active) return; const t=e.touches[0]; let dx=t.clientX-ox, dy=t.clientY-oy; const l=Math.hypot(dx,dy); if(l>radius){dx=dx/l*radius;dy=dy/l*radius;} setKnob(dx,dy); EXPLORE.joyVec={x:dx/radius,y:dy/radius}; e.preventDefault(); },{passive:false});
+    const end=e=>{ active=false; setKnob(0,0); EXPLORE.joyVec={x:0,y:0}; if(e) e.preventDefault(); };
+    exJoystick.addEventListener('touchend',end,{passive:false}); exJoystick.addEventListener('touchcancel',end,{passive:false});
+  })();
+  const tap=(el,fn)=>{ el.addEventListener('click',fn); el.addEventListener('touchstart',e=>{ e.preventDefault(); fn(); },{passive:false}); };
+  tap(exInteractBtn,tryInteract); tap(exAttackBtn,attack);
+  tap(exRunBtn,()=>{ EXPLORE.runToggle=!EXPLORE.runToggle; exRunBtn.classList.toggle('on',EXPLORE.runToggle); });
+  $('ex-help-btn').addEventListener('click',()=>exHelp.classList.toggle('show'));
+  exQuestToggle.addEventListener('click',()=>{ exQuestPanel.classList.toggle('show'); if(exQuestPanel.classList.contains('show')) exQuestPanel.innerHTML=renderQuestPanel(currentStep().level); });
+  exJournalBtn.addEventListener('click',()=>{ STATE._returnIdx=STATE.idx; goTo('journal-inline'); });
+  exCpContinue.addEventListener('click',()=>{ exCpBanner.classList.remove('show'); if(EXPLORE.mode==='checkpoint') EXPLORE.mode='walk'; });
+  exCinematic.addEventListener('click',()=>{ if(EXPLORE.pendingCineFinish){ const f=EXPLORE.pendingCineFinish; clearCine(); f(); } });
+
+  $('ex-inv-btn').addEventListener('click',toggleInv);
+  $('ex-snd-btn').addEventListener('click',()=>{ STATE.data.mute=!STATE.data.mute; save(); sndLabel(); S('click'); });
+
+  /* ===================== INIT ===================== */
+  load();
+
+})();
+</script>
+</body>
+</html>
